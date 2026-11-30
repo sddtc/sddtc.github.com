@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>请不要再使用字段注入依赖的方式啦</title>
-		<meta name="description" content="个人博客.">
+		<title>请不要再使用字段注入依赖的方式啦 | 大蜕</title>
+		<meta name="description" content="背景 使用字段直接依赖注入的方式非常流行, 从使用Spring框架开始到现在, 我们大概都是从: 写配置文件(xml) -&gt; 写 setter 方法 -&gt; 添加 @Autowired 一路走到现在. 然而, 字段注解依赖有一些不方便的地方和缺点, 从你明白的那一刻开始, 或许我们可以改掉这个习惯. 注解方式 通常有三…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-12-08-field-dependency-injection-considered-harmful/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-12-08-field-dependency-injection-considered-harmful/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="请不要再使用字段注入依赖的方式啦">
+		<meta property="og:description" content="背景 使用字段直接依赖注入的方式非常流行, 从使用Spring框架开始到现在, 我们大概都是从: 写配置文件(xml) -&gt; 写 setter 方法 -&gt; 添加 @Autowired 一路走到现在. 然而, 字段注解依赖有一些不方便的地方和缺点, 从你明白的那一刻开始, 或许我们可以改掉这个习惯. 注解方式 通常有三…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="请不要再使用字段注入依赖的方式啦">
+		<meta name="twitter:description" content="背景 使用字段直接依赖注入的方式非常流行, 从使用Spring框架开始到现在, 我们大概都是从: 写配置文件(xml) -&gt; 写 setter 方法 -&gt; 添加 @Autowired 一路走到现在. 然而, 字段注解依赖有一些不方便的地方和缺点, 从你明白的那一刻开始, 或许我们可以改掉这个习惯. 注解方式 通常有三…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/#article","url":"https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/","description":"背景 使用字段直接依赖注入的方式非常流行, 从使用Spring框架开始到现在, 我们大概都是从: 写配置文件(xml) -\u003e 写 setter 方法 -\u003e 添加 @Autowired 一路走到现在. 然而, 字段注解依赖有一些不方便的地方和缺点, 从你明白的那一刻开始, 或许我们可以改掉这个习惯. 注解方式 通常有三…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"请不要再使用字段注入依赖的方式啦","datePublished":"2017-12-08T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-12-08-field-dependency-injection-considered-harmful/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["translation"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>请不要再使用字段注入依赖的方式啦</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-12-08">08 December 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/translation/" class="post-tag">translation</a></li>
@@ -1238,7 +1255,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-12-08-field-dependency-injection-considered-harmful/` was built on 2026-11-30T04:22:26.444Z -->
+		<!-- This page `/en/blog/2017-12-08-field-dependency-injection-considered-harmful/` was built on 2026-11-30T06:57:17.118Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Linux关于top命令的说明</title>
-		<meta name="description" content="个人博客.">
+		<title>Linux关于top命令的说明 | 大蜕</title>
+		<meta name="description" content="top命令关键参数解析: 平均负载（load average）,一般对于单个cpu来说，负载在0～1.00之间是正常的，超过1.00须引起注意.在多核cpu中，系统平均负载不应该高于cpu核心的总数. Swap cached Mem:内存中的内容被换出到交换区，而后又被换入到内存，但使用过的交换区尚未被覆盖，该数值即…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-08-07-linux-dir-about-top/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-08-07-linux-dir-about-top/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Linux关于top命令的说明">
+		<meta property="og:description" content="top命令关键参数解析: 平均负载（load average）,一般对于单个cpu来说，负载在0～1.00之间是正常的，超过1.00须引起注意.在多核cpu中，系统平均负载不应该高于cpu核心的总数. Swap cached Mem:内存中的内容被换出到交换区，而后又被换入到内存，但使用过的交换区尚未被覆盖，该数值即…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Linux关于top命令的说明">
+		<meta name="twitter:description" content="top命令关键参数解析: 平均负载（load average）,一般对于单个cpu来说，负载在0～1.00之间是正常的，超过1.00须引起注意.在多核cpu中，系统平均负载不应该高于cpu核心的总数. Swap cached Mem:内存中的内容被换出到交换区，而后又被换入到内存，但使用过的交换区尚未被覆盖，该数值即…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/#article","url":"https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/","description":"top命令关键参数解析: 平均负载（load average）,一般对于单个cpu来说，负载在0～1.00之间是正常的，超过1.00须引起注意.在多核cpu中，系统平均负载不应该高于cpu核心的总数. Swap cached Mem:内存中的内容被换出到交换区，而后又被换入到内存，但使用过的交换区尚未被覆盖，该数值即…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Linux关于top命令的说明","datePublished":"2015-08-07T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-08-07-linux-dir-about-top/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["shell"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Linux关于top命令的说明</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-08-07">07 August 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/shell/" class="post-tag">Shell</a></li>
@@ -1172,7 +1189,7 @@ TIME<span class="token operator">+</span> COMMAND</code></pre>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-08-07-linux-dir-about-top/` was built on 2026-11-30T04:22:26.271Z -->
+		<!-- This page `/en/blog/2015-08-07-linux-dir-about-top/` was built on 2026-11-30T06:57:16.966Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

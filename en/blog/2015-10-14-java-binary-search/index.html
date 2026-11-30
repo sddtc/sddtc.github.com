@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Java 实现二分法回忆片段和解决方案</title>
-		<meta name="description" content="个人博客.">
+		<title>Java 实现二分法回忆片段和解决方案 | 大蜕</title>
+		<meta name="description" content="今天突然就非常怀念在我的第一份工作的时候, 我们的老大曾经出了一道题: 实现二分法算法 . 这道题直到现在对我的影响依然很大. 其实说了这么多, 大家肯定会说这谁不会写啊, 结果写出来的往往就踩了那么几个坑 首先让我们思考一个简单的问题: 什么样的情况适合使用二分查找法? 数组的值从小到大有序排列. 如果别人给你数组…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-10-14-java-binary-search/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-10-14-java-binary-search/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Java 实现二分法回忆片段和解决方案">
+		<meta property="og:description" content="今天突然就非常怀念在我的第一份工作的时候, 我们的老大曾经出了一道题: 实现二分法算法 . 这道题直到现在对我的影响依然很大. 其实说了这么多, 大家肯定会说这谁不会写啊, 结果写出来的往往就踩了那么几个坑 首先让我们思考一个简单的问题: 什么样的情况适合使用二分查找法? 数组的值从小到大有序排列. 如果别人给你数组…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Java 实现二分法回忆片段和解决方案">
+		<meta name="twitter:description" content="今天突然就非常怀念在我的第一份工作的时候, 我们的老大曾经出了一道题: 实现二分法算法 . 这道题直到现在对我的影响依然很大. 其实说了这么多, 大家肯定会说这谁不会写啊, 结果写出来的往往就踩了那么几个坑 首先让我们思考一个简单的问题: 什么样的情况适合使用二分查找法? 数组的值从小到大有序排列. 如果别人给你数组…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/#article","url":"https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/","description":"今天突然就非常怀念在我的第一份工作的时候, 我们的老大曾经出了一道题: 实现二分法算法 . 这道题直到现在对我的影响依然很大. 其实说了这么多, 大家肯定会说这谁不会写啊, 结果写出来的往往就踩了那么几个坑 首先让我们思考一个简单的问题: 什么样的情况适合使用二分查找法? 数组的值从小到大有序排列. 如果别人给你数组…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Java 实现二分法回忆片段和解决方案","datePublished":"2015-10-14T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-10-14-java-binary-search/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Java 实现二分法回忆片段和解决方案</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-10-14">14 October 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/java/" class="post-tag">Java</a></li>
@@ -1200,7 +1217,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-10-14-java-binary-search/` was built on 2026-11-30T04:22:26.312Z -->
+		<!-- This page `/en/blog/2015-10-14-java-binary-search/` was built on 2026-11-30T06:57:17.006Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

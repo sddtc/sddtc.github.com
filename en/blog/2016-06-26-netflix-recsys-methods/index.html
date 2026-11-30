@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Netflix 推荐系统的最新解读：算法、商业价值与创新</title>
-		<meta name="description" content="个人博客.">
+		<title>Netflix 推荐系统的最新解读：算法、商业价值与创新 | 大蜕</title>
+		<meta name="description" content="2009年由Netflix发起的Netflix Prize百万美金竞赛，绝对是推荐系统领域最标致性的事件，这次比赛不但吸引了众多专业人士开始投身于推荐系统领域的研究工作，也让这项技术从学术圈真正地进入到了商业界，引发了热烈的讨论并逐渐深入到了商业的核心腹地，功德无量。当然，最受益的肯定还是Netflix公司自己，不仅…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2016-06-26-netflix-recsys-methods/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2016-06-26-netflix-recsys-methods/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Netflix 推荐系统的最新解读：算法、商业价值与创新">
+		<meta property="og:description" content="2009年由Netflix发起的Netflix Prize百万美金竞赛，绝对是推荐系统领域最标致性的事件，这次比赛不但吸引了众多专业人士开始投身于推荐系统领域的研究工作，也让这项技术从学术圈真正地进入到了商业界，引发了热烈的讨论并逐渐深入到了商业的核心腹地，功德无量。当然，最受益的肯定还是Netflix公司自己，不仅…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Netflix 推荐系统的最新解读：算法、商业价值与创新">
+		<meta name="twitter:description" content="2009年由Netflix发起的Netflix Prize百万美金竞赛，绝对是推荐系统领域最标致性的事件，这次比赛不但吸引了众多专业人士开始投身于推荐系统领域的研究工作，也让这项技术从学术圈真正地进入到了商业界，引发了热烈的讨论并逐渐深入到了商业的核心腹地，功德无量。当然，最受益的肯定还是Netflix公司自己，不仅…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/#article","url":"https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/","description":"2009年由Netflix发起的Netflix Prize百万美金竞赛，绝对是推荐系统领域最标致性的事件，这次比赛不但吸引了众多专业人士开始投身于推荐系统领域的研究工作，也让这项技术从学术圈真正地进入到了商业界，引发了热烈的讨论并逐渐深入到了商业的核心腹地，功德无量。当然，最受益的肯定还是Netflix公司自己，不仅…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Netflix 推荐系统的最新解读：算法、商业价值与创新","datePublished":"2016-06-26T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2016-06-26-netflix-recsys-methods/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":[]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Netflix 推荐系统的最新解读：算法、商业价值与创新</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2016-06-26">26 June 2016</time></li>
 			<li class="post-metadata-label">Tags:</li>
 		</ul>
@@ -1166,7 +1183,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2016-06-26-netflix-recsys-methods/` was built on 2026-11-30T04:22:26.393Z -->
+		<!-- This page `/en/blog/2016-06-26-netflix-recsys-methods/` was built on 2026-11-30T06:57:17.072Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

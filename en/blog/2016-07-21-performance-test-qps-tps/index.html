@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>性能测试 QPS 和 TPS 的概念解读</title>
-		<meta name="description" content="个人博客.">
+		<title>性能测试 QPS 和 TPS 的概念解读 | 大蜕</title>
+		<meta name="description" content="本文转自 性能测试基础知识—QPS和TPS 基本概念 QPS: Queries Per Second意思是“每秒查询率”，是一台服务器每秒能够相应的查询次数，是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准。 TPS: 是TransactionsPerSecond的缩写，也就是事务数/秒。它是软件测试结果…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2016-07-21-performance-test-qps-tps/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2016-07-21-performance-test-qps-tps/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="性能测试 QPS 和 TPS 的概念解读">
+		<meta property="og:description" content="本文转自 性能测试基础知识—QPS和TPS 基本概念 QPS: Queries Per Second意思是“每秒查询率”，是一台服务器每秒能够相应的查询次数，是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准。 TPS: 是TransactionsPerSecond的缩写，也就是事务数/秒。它是软件测试结果…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="性能测试 QPS 和 TPS 的概念解读">
+		<meta name="twitter:description" content="本文转自 性能测试基础知识—QPS和TPS 基本概念 QPS: Queries Per Second意思是“每秒查询率”，是一台服务器每秒能够相应的查询次数，是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准。 TPS: 是TransactionsPerSecond的缩写，也就是事务数/秒。它是软件测试结果…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/#article","url":"https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/","description":"本文转自 性能测试基础知识—QPS和TPS 基本概念 QPS: Queries Per Second意思是“每秒查询率”，是一台服务器每秒能够相应的查询次数，是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准。 TPS: 是TransactionsPerSecond的缩写，也就是事务数/秒。它是软件测试结果…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"性能测试 QPS 和 TPS 的概念解读","datePublished":"2016-06-26T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2016-07-21-performance-test-qps-tps/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["quality"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>性能测试 QPS 和 TPS 的概念解读</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2016-06-26">26 June 2016</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/quality/" class="post-tag">quality</a></li>
@@ -1166,7 +1183,7 @@ QPS（TPS）= 并发数/平均响应时间 或者 并发数 = QPS*平均响应�
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2016-07-21-performance-test-qps-tps/` was built on 2026-11-30T04:22:26.395Z -->
+		<!-- This page `/en/blog/2016-07-21-performance-test-qps-tps/` was built on 2026-11-30T06:57:17.074Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

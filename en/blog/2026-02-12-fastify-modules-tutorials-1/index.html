@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Fastify 模块化项目实战(一) — 技术选型</title>
-		<meta name="description" content="个人博客.">
+		<title>Fastify 模块化项目实战(一) — 技术选型 | 大蜕</title>
+		<meta name="description" content="为什么选择 Fastify 而非 NestJS, ExpressJS, Koa? 按照我的个人经验, 之前使用 ExpressJS 来搭建项目, 项目结构基本如下所示: 这次在构思模块化项目的时候, 想尝试一些新东西, 能够满足我的封装性高的需求, 首先对比了 NestJS 和 ExpressJS 对比项 NestJ…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2026-02-12-fastify-modules-tutorials-1/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2026-02-12-fastify-modules-tutorials-1/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Fastify 模块化项目实战(一) — 技术选型">
+		<meta property="og:description" content="为什么选择 Fastify 而非 NestJS, ExpressJS, Koa? 按照我的个人经验, 之前使用 ExpressJS 来搭建项目, 项目结构基本如下所示: 这次在构思模块化项目的时候, 想尝试一些新东西, 能够满足我的封装性高的需求, 首先对比了 NestJS 和 ExpressJS 对比项 NestJ…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Fastify 模块化项目实战(一) — 技术选型">
+		<meta name="twitter:description" content="为什么选择 Fastify 而非 NestJS, ExpressJS, Koa? 按照我的个人经验, 之前使用 ExpressJS 来搭建项目, 项目结构基本如下所示: 这次在构思模块化项目的时候, 想尝试一些新东西, 能够满足我的封装性高的需求, 首先对比了 NestJS 和 ExpressJS 对比项 NestJ…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/#article","url":"https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/","description":"为什么选择 Fastify 而非 NestJS, ExpressJS, Koa? 按照我的个人经验, 之前使用 ExpressJS 来搭建项目, 项目结构基本如下所示: 这次在构思模块化项目的时候, 想尝试一些新东西, 能够满足我的封装性高的需求, 首先对比了 NestJS 和 ExpressJS 对比项 NestJ…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Fastify 模块化项目实战(一) — 技术选型","datePublished":"2026-02-12T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2026-02-12-fastify-modules-tutorials-1/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["Fastify","Typescript","ESM"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Fastify 模块化项目实战(一) — 技术选型</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2026-02-12">12 February 2026</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/Fastify/" class="post-tag">Fastify</a></li>
@@ -1564,7 +1581,7 @@ vi<span class="token punctuation">.</span><span class="token function">mock</spa
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2026-02-12-fastify-modules-tutorials-1/` was built on 2026-11-30T04:22:50.370Z -->
+		<!-- This page `/en/blog/2026-02-12-fastify-modules-tutorials-1/` was built on 2026-11-30T06:57:33.297Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

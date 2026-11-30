@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?</title>
-		<meta name="description" content="个人博客.">
+		<title>三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗? | 大蜕</title>
+		<meta name="description" content="你也许听过一个问题, 用户在浏览器点击一个按钮, 都会发生什么? 其实就是在问 HTTP 请求的全链路 Nginx + Tomcat/Jetty + Spring + MySQL/PostgreSQL. 作为一名后端工程师，当我们写好一个 Spring Boot 应用并部署到生产环境时，它背后承担着非常复杂的并发与状…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?">
+		<meta property="og:description" content="你也许听过一个问题, 用户在浏览器点击一个按钮, 都会发生什么? 其实就是在问 HTTP 请求的全链路 Nginx + Tomcat/Jetty + Spring + MySQL/PostgreSQL. 作为一名后端工程师，当我们写好一个 Spring Boot 应用并部署到生产环境时，它背后承担着非常复杂的并发与状…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?">
+		<meta name="twitter:description" content="你也许听过一个问题, 用户在浏览器点击一个按钮, 都会发生什么? 其实就是在问 HTTP 请求的全链路 Nginx + Tomcat/Jetty + Spring + MySQL/PostgreSQL. 作为一名后端工程师，当我们写好一个 Spring Boot 应用并部署到生产环境时，它背后承担着非常复杂的并发与状…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/#article","url":"https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/","description":"你也许听过一个问题, 用户在浏览器点击一个按钮, 都会发生什么? 其实就是在问 HTTP 请求的全链路 Nginx + Tomcat/Jetty + Spring + MySQL/PostgreSQL. 作为一名后端工程师，当我们写好一个 Spring Boot 应用并部署到生产环境时，它背后承担着非常复杂的并发与状…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?","datePublished":"2026-03-02T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2026-03-02">02 March 2026</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/java/" class="post-tag">Java</a></li>
@@ -1384,7 +1401,7 @@ DB Query Execution</code></pre>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/` was built on 2026-11-30T04:22:50.400Z -->
+		<!-- This page `/en/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/` was built on 2026-11-30T06:57:33.321Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

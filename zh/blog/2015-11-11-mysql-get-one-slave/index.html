@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>MYSQL搭建从库的方法教程</title>
-		<meta name="description" content="个人博客.">
+		<title>MYSQL搭建从库的方法教程 | 大蜕</title>
+		<meta name="description" content="准备环境： 一台没开过bin-log的mysql数据库实例，在此基础上给该实例做两个数据库的从库, 并且不能停库，其中一个库有50G，是innodb引擎. 本来是拜托运维负责，但是由于使用环境特殊性自己做了尝试，在此记录一下过程. 并且做完之后还有一些问题，需要后续解决 一、停止主库消息写入任务，保证该库只有读取任务…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-11-11-mysql-get-one-slave/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="MYSQL搭建从库的方法教程">
+		<meta property="og:description" content="准备环境： 一台没开过bin-log的mysql数据库实例，在此基础上给该实例做两个数据库的从库, 并且不能停库，其中一个库有50G，是innodb引擎. 本来是拜托运维负责，但是由于使用环境特殊性自己做了尝试，在此记录一下过程. 并且做完之后还有一些问题，需要后续解决 一、停止主库消息写入任务，保证该库只有读取任务…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="MYSQL搭建从库的方法教程">
+		<meta name="twitter:description" content="准备环境： 一台没开过bin-log的mysql数据库实例，在此基础上给该实例做两个数据库的从库, 并且不能停库，其中一个库有50G，是innodb引擎. 本来是拜托运维负责，但是由于使用环境特殊性自己做了尝试，在此记录一下过程. 并且做完之后还有一些问题，需要后续解决 一、停止主库消息写入任务，保证该库只有读取任务…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/#article","url":"https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/","description":"准备环境： 一台没开过bin-log的mysql数据库实例，在此基础上给该实例做两个数据库的从库, 并且不能停库，其中一个库有50G，是innodb引擎. 本来是拜托运维负责，但是由于使用环境特殊性自己做了尝试，在此记录一下过程. 并且做完之后还有一些问题，需要后续解决 一、停止主库消息写入任务，保证该库只有读取任务…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"MYSQL搭建从库的方法教程","datePublished":"2015-11-11T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-11-11-mysql-get-one-slave/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mysql"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>MYSQL搭建从库的方法教程</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-11-11">11 November 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/mysql/" class="post-tag">mysql</a></li>
@@ -1210,7 +1227,7 @@ GROUP BY
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-11-11-mysql-get-one-slave/` was built on 2026-11-30T04:21:57.596Z -->
+		<!-- This page `/zh/blog/2015-11-11-mysql-get-one-slave/` was built on 2026-11-30T06:56:59.501Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

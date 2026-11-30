@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>使用 Gradle 插件发布 Android library 到 maven 远程仓库</title>
-		<meta name="description" content="个人博客.">
+		<title>使用 Gradle 插件发布 Android library 到 maven 远程仓库 | 大蜕</title>
+		<meta name="description" content="最近在项目里更新了 gradle 插件到 6.1.1 之后发现它支持使用 maven-publish 这个插件来打包发布并部署到 maven 的内部远程仓库去。简单记录下，希望能帮助到需要的人。 之前项目使用 maven 的 uploadArchives : 这种方式没什么问题，一直都可以运行的很好。 如果不是遇见了…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2021-02-22-maven-publish-plugin-in-android/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2021-02-22-maven-publish-plugin-in-android/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="使用 Gradle 插件发布 Android library 到 maven 远程仓库">
+		<meta property="og:description" content="最近在项目里更新了 gradle 插件到 6.1.1 之后发现它支持使用 maven-publish 这个插件来打包发布并部署到 maven 的内部远程仓库去。简单记录下，希望能帮助到需要的人。 之前项目使用 maven 的 uploadArchives : 这种方式没什么问题，一直都可以运行的很好。 如果不是遇见了…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="使用 Gradle 插件发布 Android library 到 maven 远程仓库">
+		<meta name="twitter:description" content="最近在项目里更新了 gradle 插件到 6.1.1 之后发现它支持使用 maven-publish 这个插件来打包发布并部署到 maven 的内部远程仓库去。简单记录下，希望能帮助到需要的人。 之前项目使用 maven 的 uploadArchives : 这种方式没什么问题，一直都可以运行的很好。 如果不是遇见了…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/#article","url":"https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/","description":"最近在项目里更新了 gradle 插件到 6.1.1 之后发现它支持使用 maven-publish 这个插件来打包发布并部署到 maven 的内部远程仓库去。简单记录下，希望能帮助到需要的人。 之前项目使用 maven 的 uploadArchives : 这种方式没什么问题，一直都可以运行的很好。 如果不是遇见了…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"使用 Gradle 插件发布 Android library 到 maven 远程仓库","datePublished":"2021-02-22T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2021-02-22-maven-publish-plugin-in-android/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mobile"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>使用 Gradle 插件发布 Android library 到 maven 远程仓库</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2021-02-22">22 February 2021</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/mobile/" class="post-tag">mobile</a></li>
@@ -1246,7 +1263,7 @@ publishing <span class="token punctuation">{</span>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2021-02-22-maven-publish-plugin-in-android/` was built on 2026-11-30T04:22:41.971Z -->
+		<!-- This page `/en/blog/2021-02-22-maven-publish-plugin-in-android/` was built on 2026-11-30T06:57:27.529Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

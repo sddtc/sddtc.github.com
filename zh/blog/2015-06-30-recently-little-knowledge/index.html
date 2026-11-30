@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Storm介绍和kafka相关命令脚本</title>
-		<meta name="description" content="个人博客.">
+		<title>Storm介绍和kafka相关命令脚本 | 大蜕</title>
+		<meta name="description" content="spout 龙卷，读取原始数据为bolt提供数据 bolt 雷电，从spout或其它bolt接收数据，并处理数据，处理结果可作为其它bolt的数据源或最终结果 nimbus 雨云，主节点的守护进程，负责为工作节点分发任务。 topology 拓扑结构，Storm的一个任务单元 define field(s) 定义域，…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-06-30-recently-little-knowledge/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Storm介绍和kafka相关命令脚本">
+		<meta property="og:description" content="spout 龙卷，读取原始数据为bolt提供数据 bolt 雷电，从spout或其它bolt接收数据，并处理数据，处理结果可作为其它bolt的数据源或最终结果 nimbus 雨云，主节点的守护进程，负责为工作节点分发任务。 topology 拓扑结构，Storm的一个任务单元 define field(s) 定义域，…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Storm介绍和kafka相关命令脚本">
+		<meta name="twitter:description" content="spout 龙卷，读取原始数据为bolt提供数据 bolt 雷电，从spout或其它bolt接收数据，并处理数据，处理结果可作为其它bolt的数据源或最终结果 nimbus 雨云，主节点的守护进程，负责为工作节点分发任务。 topology 拓扑结构，Storm的一个任务单元 define field(s) 定义域，…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/#article","url":"https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/","description":"spout 龙卷，读取原始数据为bolt提供数据 bolt 雷电，从spout或其它bolt接收数据，并处理数据，处理结果可作为其它bolt的数据源或最终结果 nimbus 雨云，主节点的守护进程，负责为工作节点分发任务。 topology 拓扑结构，Storm的一个任务单元 define field(s) 定义域，…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Storm介绍和kafka相关命令脚本","datePublished":"2015-06-30T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-06-30-recently-little-knowledge/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["storm","kafka"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Storm介绍和kafka相关命令脚本</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-06-30">30 June 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/storm/" class="post-tag">storm</a></li>
@@ -1193,7 +1210,7 @@ storm的lib包下面需要放zookeeper.jar</p>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-06-30-recently-little-knowledge/` was built on 2026-11-30T04:21:57.534Z -->
+		<!-- This page `/zh/blog/2015-06-30-recently-little-knowledge/` was built on 2026-11-30T06:56:59.448Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

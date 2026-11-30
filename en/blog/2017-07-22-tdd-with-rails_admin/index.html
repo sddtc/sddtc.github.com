@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>用 TDD 进行 rails_admin 开发</title>
-		<meta name="description" content="个人博客.">
+		<title>用 TDD 进行 rails_admin 开发 | 大蜕</title>
+		<meta name="description" content="背景 最近在做一个小而有趣的项目, 用到了rails去搭建后台. 在RailsAdmin和ActiveAdmin中选择了前者, 理由除了RA的全自动化之外, 还有它本身作为管理后台的核心思想: 既是提供一套UI, 并使所有模块可直接使用. 在我看来, ActiveAdmin需要二次开发的灵活性更大所以开发工作更多. …">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-07-22-tdd-with-rails_admin/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-07-22-tdd-with-rails_admin/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="用 TDD 进行 rails_admin 开发">
+		<meta property="og:description" content="背景 最近在做一个小而有趣的项目, 用到了rails去搭建后台. 在RailsAdmin和ActiveAdmin中选择了前者, 理由除了RA的全自动化之外, 还有它本身作为管理后台的核心思想: 既是提供一套UI, 并使所有模块可直接使用. 在我看来, ActiveAdmin需要二次开发的灵活性更大所以开发工作更多. …">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="用 TDD 进行 rails_admin 开发">
+		<meta name="twitter:description" content="背景 最近在做一个小而有趣的项目, 用到了rails去搭建后台. 在RailsAdmin和ActiveAdmin中选择了前者, 理由除了RA的全自动化之外, 还有它本身作为管理后台的核心思想: 既是提供一套UI, 并使所有模块可直接使用. 在我看来, ActiveAdmin需要二次开发的灵活性更大所以开发工作更多. …">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/#article","url":"https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/","description":"背景 最近在做一个小而有趣的项目, 用到了rails去搭建后台. 在RailsAdmin和ActiveAdmin中选择了前者, 理由除了RA的全自动化之外, 还有它本身作为管理后台的核心思想: 既是提供一套UI, 并使所有模块可直接使用. 在我看来, ActiveAdmin需要二次开发的灵活性更大所以开发工作更多. …","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"用 TDD 进行 rails_admin 开发","datePublished":"2017-07-22T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-07-22-tdd-with-rails_admin/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["tdd"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>用 TDD 进行 rails_admin 开发</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-07-22">22 July 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/tdd/" class="post-tag">tdd</a></li>
@@ -1203,7 +1220,7 @@ Brand<span class="token punctuation">.</span>class_eval <span class="token keywo
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-07-22-tdd-with-rails_admin/` was built on 2026-11-30T04:22:26.430Z -->
+		<!-- This page `/en/blog/2017-07-22-tdd-with-rails_admin/` was built on 2026-11-30T06:57:17.106Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

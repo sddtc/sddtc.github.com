@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>concurrent 包部分解读</title>
-		<meta name="description" content="个人博客.">
+		<title>concurrent 包部分解读 | 大蜕</title>
+		<meta name="description" content="CountDownLatch CountDownLatch in Java is a kind of synchronizer which allows one Thread to wait for one or more Threads before starts processing. CountDownLatc…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-12-23-concurrent-java/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="concurrent 包部分解读">
+		<meta property="og:description" content="CountDownLatch CountDownLatch in Java is a kind of synchronizer which allows one Thread to wait for one or more Threads before starts processing. CountDownLatc…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="concurrent 包部分解读">
+		<meta name="twitter:description" content="CountDownLatch CountDownLatch in Java is a kind of synchronizer which allows one Thread to wait for one or more Threads before starts processing. CountDownLatc…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/#article","url":"https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/","description":"CountDownLatch CountDownLatch in Java is a kind of synchronizer which allows one Thread to wait for one or more Threads before starts processing. CountDownLatc…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"concurrent 包部分解读","datePublished":"2015-12-23T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-12-23-concurrent-java/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>concurrent 包部分解读</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-12-23">23 December 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/java/" class="post-tag">java</a></li>
@@ -1166,7 +1183,7 @@ TreeMap</p>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-12-23-concurrent-java/` was built on 2026-11-30T04:21:57.629Z -->
+		<!-- This page `/zh/blog/2015-12-23-concurrent-java/` was built on 2026-11-30T06:56:59.531Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

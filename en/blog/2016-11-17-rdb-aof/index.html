@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Redis 的 RDB&amp;AOF 理解</title>
-		<meta name="description" content="个人博客.">
+		<title>Redis 的 RDB&amp;AOF 理解 | 大蜕</title>
+		<meta name="description" content="Redis Persistence Redis提供了不同范围的持久性选项: RDB持久性 以指定的时间间隔执行数据集的时间点快照。 AOF持久性 记录由服务器接收的每个写入操作，这将在服务器启动时重新播放，重建原始数据集。命令使用与Redis协议本身相同的格式，以追加方式记录。Redis能够在后台重写日志，当它变得太…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2016-11-17-rdb-aof/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2016-11-17-rdb-aof/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Redis 的 RDB&amp;AOF 理解">
+		<meta property="og:description" content="Redis Persistence Redis提供了不同范围的持久性选项: RDB持久性 以指定的时间间隔执行数据集的时间点快照。 AOF持久性 记录由服务器接收的每个写入操作，这将在服务器启动时重新播放，重建原始数据集。命令使用与Redis协议本身相同的格式，以追加方式记录。Redis能够在后台重写日志，当它变得太…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Redis 的 RDB&amp;AOF 理解">
+		<meta name="twitter:description" content="Redis Persistence Redis提供了不同范围的持久性选项: RDB持久性 以指定的时间间隔执行数据集的时间点快照。 AOF持久性 记录由服务器接收的每个写入操作，这将在服务器启动时重新播放，重建原始数据集。命令使用与Redis协议本身相同的格式，以追加方式记录。Redis能够在后台重写日志，当它变得太…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/#article","url":"https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/","description":"Redis Persistence Redis提供了不同范围的持久性选项: RDB持久性 以指定的时间间隔执行数据集的时间点快照。 AOF持久性 记录由服务器接收的每个写入操作，这将在服务器启动时重新播放，重建原始数据集。命令使用与Redis协议本身相同的格式，以追加方式记录。Redis能够在后台重写日志，当它变得太…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Redis 的 RDB\u0026AOF 理解","datePublished":"2016-11-17T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2016-11-17-rdb-aof/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["redis"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Redis 的 RDB&amp;AOF 理解</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2016-11-17">17 November 2016</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/redis/" class="post-tag">Redis</a></li>
@@ -1258,7 +1275,7 @@ Amazon S3和其他类似的服务是安装灾难恢复系统的好方法。只�
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2016-11-17-rdb-aof/` was built on 2026-11-30T04:22:26.403Z -->
+		<!-- This page `/en/blog/2016-11-17-rdb-aof/` was built on 2026-11-30T06:57:17.076Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

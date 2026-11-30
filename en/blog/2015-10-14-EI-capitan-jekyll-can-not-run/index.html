@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Jekyll的EI Capitan jekyll can not run 解决方案</title>
-		<meta name="description" content="个人博客.">
+		<title>Jekyll的EI Capitan jekyll can not run 解决方案 | 大蜕</title>
+		<meta name="description" content="EI Capitan是mac目前最新版的系统，作为更新强迫症患者总是第一时间更新, 只是这一次才发现，原来mac也会对用户安装的程序有细微的影响。。 事情比较简单，更新了系统，jekyll用不了了. 多亏坐在我旁边好奇的lily发现了这个bug。。！ 本来本机安装的ruby的路径(/System/Library/Fr…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-10-14-EI-capitan-jekyll-can-not-run/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-10-14-EI-capitan-jekyll-can-not-run/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Jekyll的EI Capitan jekyll can not run 解决方案">
+		<meta property="og:description" content="EI Capitan是mac目前最新版的系统，作为更新强迫症患者总是第一时间更新, 只是这一次才发现，原来mac也会对用户安装的程序有细微的影响。。 事情比较简单，更新了系统，jekyll用不了了. 多亏坐在我旁边好奇的lily发现了这个bug。。！ 本来本机安装的ruby的路径(/System/Library/Fr…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Jekyll的EI Capitan jekyll can not run 解决方案">
+		<meta name="twitter:description" content="EI Capitan是mac目前最新版的系统，作为更新强迫症患者总是第一时间更新, 只是这一次才发现，原来mac也会对用户安装的程序有细微的影响。。 事情比较简单，更新了系统，jekyll用不了了. 多亏坐在我旁边好奇的lily发现了这个bug。。！ 本来本机安装的ruby的路径(/System/Library/Fr…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/#article","url":"https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/","description":"EI Capitan是mac目前最新版的系统，作为更新强迫症患者总是第一时间更新, 只是这一次才发现，原来mac也会对用户安装的程序有细微的影响。。 事情比较简单，更新了系统，jekyll用不了了. 多亏坐在我旁边好奇的lily发现了这个bug。。！ 本来本机安装的ruby的路径(/System/Library/Fr…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Jekyll的EI Capitan jekyll can not run 解决方案","datePublished":"2015-10-14T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["ruby","jekyll"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Jekyll的EI Capitan jekyll can not run 解决方案</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-10-14">14 October 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/ruby/" class="post-tag">ruby</a></li>
@@ -1217,7 +1234,7 @@ Successfully uninstalled celluloid<span class="token operator">-</span><span cla
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/` was built on 2026-11-30T04:22:26.306Z -->
+		<!-- This page `/en/blog/2015-10-14-EI-capitan-jekyll-can-not-run/` was built on 2026-11-30T06:57:17.000Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

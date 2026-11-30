@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>记一次mysql的Deadlock found when trying to get lock try restarting transaction</title>
-		<meta name="description" content="个人博客.">
+		<title>记一次mysql的Deadlock found when trying to get lock try restarting transaction | 大蜕</title>
+		<meta name="description" content="本来，窝是一个天天开开心心，无忧无虑的少年. 直到有一天，遇见了名为deadlock的恐惧:). 周二发现的问题，直到周四才告一段落，对此我要写下泪の总结: 珍爱生命，远离事务 场景说明： 有一个消费者实时消费消息，并且实时将记录插入mysql数据库中，为了高效，采用jdbc的批量插入batch模式，开启了事务，完成…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-12-08-mysql-deadlock-transaction/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-12-08-mysql-deadlock-transaction/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="记一次mysql的Deadlock found when trying to get lock try restarting transaction">
+		<meta property="og:description" content="本来，窝是一个天天开开心心，无忧无虑的少年. 直到有一天，遇见了名为deadlock的恐惧:). 周二发现的问题，直到周四才告一段落，对此我要写下泪の总结: 珍爱生命，远离事务 场景说明： 有一个消费者实时消费消息，并且实时将记录插入mysql数据库中，为了高效，采用jdbc的批量插入batch模式，开启了事务，完成…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="记一次mysql的Deadlock found when trying to get lock try restarting transaction">
+		<meta name="twitter:description" content="本来，窝是一个天天开开心心，无忧无虑的少年. 直到有一天，遇见了名为deadlock的恐惧:). 周二发现的问题，直到周四才告一段落，对此我要写下泪の总结: 珍爱生命，远离事务 场景说明： 有一个消费者实时消费消息，并且实时将记录插入mysql数据库中，为了高效，采用jdbc的批量插入batch模式，开启了事务，完成…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/#article","url":"https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/","description":"本来，窝是一个天天开开心心，无忧无虑的少年. 直到有一天，遇见了名为deadlock的恐惧:). 周二发现的问题，直到周四才告一段落，对此我要写下泪の总结: 珍爱生命，远离事务 场景说明： 有一个消费者实时消费消息，并且实时将记录插入mysql数据库中，为了高效，采用jdbc的批量插入batch模式，开启了事务，完成…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"记一次mysql的Deadlock found when trying to get lock try restarting transaction","datePublished":"2015-12-08T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-12-08-mysql-deadlock-transaction/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mysql"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>记一次mysql的Deadlock found when trying to get lock try restarting transaction</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-12-08">08 December 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/mysql/" class="post-tag">MySQL</a></li>
@@ -1298,7 +1315,7 @@ Message<span class="token punctuation">:</span> Transaction level <span class="t
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-12-08-mysql-deadlock-transaction/` was built on 2026-11-30T04:22:26.349Z -->
+		<!-- This page `/en/blog/2015-12-08-mysql-deadlock-transaction/` was built on 2026-11-30T06:57:17.042Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

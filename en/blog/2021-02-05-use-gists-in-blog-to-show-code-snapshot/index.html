@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>运用 Gists 来进行嵌套代码块管理</title>
-		<meta name="description" content="个人博客.">
+		<title>运用 Gists 来进行嵌套代码块管理 | 大蜕</title>
+		<meta name="description" content="最近一直在更新重构的读书笔记，而后发现其中的一些代码片段非常适合结合内容一起展示出来。以前写文章的时候，遇到代码片段都会直接写出来，例如： 优点： 操作容易。 包括展示内容，修改内容我只需要直接更新文章相关内容 缺点： 代码片段不可复用。 例如,我想将这段代码应用在另一篇文章里或者分享给其它人，目前我只能重复再写一遍…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="运用 Gists 来进行嵌套代码块管理">
+		<meta property="og:description" content="最近一直在更新重构的读书笔记，而后发现其中的一些代码片段非常适合结合内容一起展示出来。以前写文章的时候，遇到代码片段都会直接写出来，例如： 优点： 操作容易。 包括展示内容，修改内容我只需要直接更新文章相关内容 缺点： 代码片段不可复用。 例如,我想将这段代码应用在另一篇文章里或者分享给其它人，目前我只能重复再写一遍…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="运用 Gists 来进行嵌套代码块管理">
+		<meta name="twitter:description" content="最近一直在更新重构的读书笔记，而后发现其中的一些代码片段非常适合结合内容一起展示出来。以前写文章的时候，遇到代码片段都会直接写出来，例如： 优点： 操作容易。 包括展示内容，修改内容我只需要直接更新文章相关内容 缺点： 代码片段不可复用。 例如,我想将这段代码应用在另一篇文章里或者分享给其它人，目前我只能重复再写一遍…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/#article","url":"https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/","description":"最近一直在更新重构的读书笔记，而后发现其中的一些代码片段非常适合结合内容一起展示出来。以前写文章的时候，遇到代码片段都会直接写出来，例如： 优点： 操作容易。 包括展示内容，修改内容我只需要直接更新文章相关内容 缺点： 代码片段不可复用。 例如,我想将这段代码应用在另一篇文章里或者分享给其它人，目前我只能重复再写一遍…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"运用 Gists 来进行嵌套代码块管理","datePublished":"2021-02-05T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["git"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>运用 Gists 来进行嵌套代码块管理</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2021-02-05">05 February 2021</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/git/" class="post-tag">Git</a></li>
@@ -1168,7 +1185,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/` was built on 2026-11-30T04:22:26.980Z -->
+		<!-- This page `/en/blog/2021-02-05-use-gists-in-blog-to-show-code-snapshot/` was built on 2026-11-30T06:57:17.506Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

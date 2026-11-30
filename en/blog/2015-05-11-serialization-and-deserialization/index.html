@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>序列化与反序列化的选型</title>
-		<meta name="description" content="个人博客.">
+		<title>序列化与反序列化的选型 | 大蜕</title>
+		<meta name="description" content="序列化和反序列化协议都各自具有相应的特点，适用于不同的场景。 对于公司间的系统调用，如果性能要求在100ms以上的服务，基于XML的SOAP协议是一个值得考虑的方案。 基于Web browser的Ajax，以及Mobile app与服务端之间的通讯，JSON协议是首选。对于性能要求不太高，或者以动态类型语言为主，或者…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-05-11-serialization-and-deserialization/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-05-11-serialization-and-deserialization/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="序列化与反序列化的选型">
+		<meta property="og:description" content="序列化和反序列化协议都各自具有相应的特点，适用于不同的场景。 对于公司间的系统调用，如果性能要求在100ms以上的服务，基于XML的SOAP协议是一个值得考虑的方案。 基于Web browser的Ajax，以及Mobile app与服务端之间的通讯，JSON协议是首选。对于性能要求不太高，或者以动态类型语言为主，或者…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="序列化与反序列化的选型">
+		<meta name="twitter:description" content="序列化和反序列化协议都各自具有相应的特点，适用于不同的场景。 对于公司间的系统调用，如果性能要求在100ms以上的服务，基于XML的SOAP协议是一个值得考虑的方案。 基于Web browser的Ajax，以及Mobile app与服务端之间的通讯，JSON协议是首选。对于性能要求不太高，或者以动态类型语言为主，或者…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/#article","url":"https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/","description":"序列化和反序列化协议都各自具有相应的特点，适用于不同的场景。 对于公司间的系统调用，如果性能要求在100ms以上的服务，基于XML的SOAP协议是一个值得考虑的方案。 基于Web browser的Ajax，以及Mobile app与服务端之间的通讯，JSON协议是首选。对于性能要求不太高，或者以动态类型语言为主，或者…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"序列化与反序列化的选型","datePublished":"2015-05-11T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-05-11-serialization-and-deserialization/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>序列化与反序列化的选型</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-05-11">11 May 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/java/" class="post-tag">Java</a></li>
@@ -1159,7 +1176,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-05-11-serialization-and-deserialization/` was built on 2026-11-30T04:22:26.236Z -->
+		<!-- This page `/en/blog/2015-05-11-serialization-and-deserialization/` was built on 2026-11-30T06:57:16.937Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

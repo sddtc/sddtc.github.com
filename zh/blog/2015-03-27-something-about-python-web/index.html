@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>豆瓣和python的一个小故事</title>
-		<meta name="description" content="个人博客.">
+		<title>豆瓣和python的一个小故事 | 大蜕</title>
+		<meta name="description" content="以下引用的是对于洪强宁关于豆瓣架构的回答： 本刊记者：还有一个问题,，有一种说法，认为Python比较慢，在性能方面会不会有问题？ 洪强宁： 这个问题可以分两个方面说， 首先，说Python慢，这是和编译语言比，比如与C,C++，Java比，在动态语言中，它并不慢，它比Ruby要快，它和Perl性能相当。 如果选择动…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-03-27-something-about-python-web/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="豆瓣和python的一个小故事">
+		<meta property="og:description" content="以下引用的是对于洪强宁关于豆瓣架构的回答： 本刊记者：还有一个问题,，有一种说法，认为Python比较慢，在性能方面会不会有问题？ 洪强宁： 这个问题可以分两个方面说， 首先，说Python慢，这是和编译语言比，比如与C,C++，Java比，在动态语言中，它并不慢，它比Ruby要快，它和Perl性能相当。 如果选择动…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="豆瓣和python的一个小故事">
+		<meta name="twitter:description" content="以下引用的是对于洪强宁关于豆瓣架构的回答： 本刊记者：还有一个问题,，有一种说法，认为Python比较慢，在性能方面会不会有问题？ 洪强宁： 这个问题可以分两个方面说， 首先，说Python慢，这是和编译语言比，比如与C,C++，Java比，在动态语言中，它并不慢，它比Ruby要快，它和Perl性能相当。 如果选择动…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/#article","url":"https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/","description":"以下引用的是对于洪强宁关于豆瓣架构的回答： 本刊记者：还有一个问题,，有一种说法，认为Python比较慢，在性能方面会不会有问题？ 洪强宁： 这个问题可以分两个方面说， 首先，说Python慢，这是和编译语言比，比如与C,C++，Java比，在动态语言中，它并不慢，它比Ruby要快，它和Perl性能相当。 如果选择动…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"豆瓣和python的一个小故事","datePublished":"2015-03-27T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-03-27-something-about-python-web/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["python"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>豆瓣和python的一个小故事</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-03-27">27 March 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/python/" class="post-tag">python</a></li>
@@ -1157,7 +1174,7 @@ Web网站一般会有很多对IO的操作，比如对数据库的访问，对硬
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-03-27-something-about-python-web/` was built on 2026-11-30T04:21:57.493Z -->
+		<!-- This page `/zh/blog/2015-03-27-something-about-python-web/` was built on 2026-11-30T06:56:59.412Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

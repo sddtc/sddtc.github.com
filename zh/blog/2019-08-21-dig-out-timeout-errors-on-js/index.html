@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>浅淡 ETIMEDOUT &amp; ESOCKETTIMEDOUT &amp; Socket hang up</title>
-		<meta name="description" content="个人博客.">
+		<title>浅淡 ETIMEDOUT &amp; ESOCKETTIMEDOUT &amp; Socket hang up | 大蜕</title>
+		<meta name="description" content="背景 当线上服务正常运行了一段时间, 应用的请求量的呈线性增长姿势的时候, 我们发现日志里多了三种错误日志. 类型分别为 ETIMEDOUT , ESOCKETTIMEDOUT 和 Socket hang up , 由于我个人对于这三种错误的认知极其有限，于是想要借此机会整理思绪. 错误事例 ETIMEDOUT ES…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2019-08-21-dig-out-timeout-errors-on-js/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="浅淡 ETIMEDOUT &amp; ESOCKETTIMEDOUT &amp; Socket hang up">
+		<meta property="og:description" content="背景 当线上服务正常运行了一段时间, 应用的请求量的呈线性增长姿势的时候, 我们发现日志里多了三种错误日志. 类型分别为 ETIMEDOUT , ESOCKETTIMEDOUT 和 Socket hang up , 由于我个人对于这三种错误的认知极其有限，于是想要借此机会整理思绪. 错误事例 ETIMEDOUT ES…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="浅淡 ETIMEDOUT &amp; ESOCKETTIMEDOUT &amp; Socket hang up">
+		<meta name="twitter:description" content="背景 当线上服务正常运行了一段时间, 应用的请求量的呈线性增长姿势的时候, 我们发现日志里多了三种错误日志. 类型分别为 ETIMEDOUT , ESOCKETTIMEDOUT 和 Socket hang up , 由于我个人对于这三种错误的认知极其有限，于是想要借此机会整理思绪. 错误事例 ETIMEDOUT ES…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/#article","url":"https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/","description":"背景 当线上服务正常运行了一段时间, 应用的请求量的呈线性增长姿势的时候, 我们发现日志里多了三种错误日志. 类型分别为 ETIMEDOUT , ESOCKETTIMEDOUT 和 Socket hang up , 由于我个人对于这三种错误的认知极其有限，于是想要借此机会整理思绪. 错误事例 ETIMEDOUT ES…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"浅淡 ETIMEDOUT \u0026 ESOCKETTIMEDOUT \u0026 Socket hang up","datePublished":"2019-08-21T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["js"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>浅淡 ETIMEDOUT &amp; ESOCKETTIMEDOUT &amp; Socket hang up</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2019-08-21">21 August 2019</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/js/" class="post-tag">js</a></li>
@@ -1225,7 +1242,7 @@ connect 函数会使用文件描述符 (file descripto). socket 表示 socket �
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/` was built on 2026-11-30T04:21:57.781Z -->
+		<!-- This page `/zh/blog/2019-08-21-dig-out-timeout-errors-on-js/` was built on 2026-11-30T06:56:59.662Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

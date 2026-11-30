@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Mockito 之初步使用静态测试方法</title>
-		<meta name="description" content="个人博客.">
+		<title>Mockito 之初步使用静态测试方法 | 大蜕</title>
+		<meta name="description" content="mockito,一种🌿口味的鸡尾酒🍸,用这种名字做的单元测试框架,一下就吸引了窝~ 这两天在搜索问题的时候,搜到了以前同事的博客,内心感到莫名的开心. 昨天斯托卡了下以前同事的简书博客,真为我们这群勤于更新博客的人感到骄傲😏 背景 这几天写了一个项目,主要使用System.exit()来判断结果的成功与失败,在写单元…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-01-05-something-about-mockito/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-01-05-something-about-mockito/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Mockito 之初步使用静态测试方法">
+		<meta property="og:description" content="mockito,一种🌿口味的鸡尾酒🍸,用这种名字做的单元测试框架,一下就吸引了窝~ 这两天在搜索问题的时候,搜到了以前同事的博客,内心感到莫名的开心. 昨天斯托卡了下以前同事的简书博客,真为我们这群勤于更新博客的人感到骄傲😏 背景 这几天写了一个项目,主要使用System.exit()来判断结果的成功与失败,在写单元…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Mockito 之初步使用静态测试方法">
+		<meta name="twitter:description" content="mockito,一种🌿口味的鸡尾酒🍸,用这种名字做的单元测试框架,一下就吸引了窝~ 这两天在搜索问题的时候,搜到了以前同事的博客,内心感到莫名的开心. 昨天斯托卡了下以前同事的简书博客,真为我们这群勤于更新博客的人感到骄傲😏 背景 这几天写了一个项目,主要使用System.exit()来判断结果的成功与失败,在写单元…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/#article","url":"https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/","description":"mockito,一种🌿口味的鸡尾酒🍸,用这种名字做的单元测试框架,一下就吸引了窝~ 这两天在搜索问题的时候,搜到了以前同事的博客,内心感到莫名的开心. 昨天斯托卡了下以前同事的简书博客,真为我们这群勤于更新博客的人感到骄傲😏 背景 这几天写了一个项目,主要使用System.exit()来判断结果的成功与失败,在写单元…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Mockito 之初步使用静态测试方法","datePublished":"2017-01-05T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-01-05-something-about-mockito/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["test","mockito"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Mockito 之初步使用静态测试方法</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-01-05">05 January 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/test/" class="post-tag">Testing</a></li>
@@ -1170,7 +1187,7 @@ powermock<span class="token operator">-</span>api<span class="token operator">-<
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-01-05-something-about-mockito/` was built on 2026-11-30T04:22:26.410Z -->
+		<!-- This page `/en/blog/2017-01-05-something-about-mockito/` was built on 2026-11-30T06:57:17.089Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

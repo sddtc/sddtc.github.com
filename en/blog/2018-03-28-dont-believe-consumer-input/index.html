@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>论&#39;永远不要相信用户的输入&#39;</title>
-		<meta name="description" content="个人博客.">
+		<title>论&#39;永远不要相信用户的输入&#39; | 大蜕</title>
+		<meta name="description" content="背景 前不久生产了一个新鲜的bug, 也是因为这个bug的影响让人不悦, 所以我想记录下来, 也算是给自己一个提醒, 并且关于这个bug, 也可以说是一个老生常谈的话题但是却似乎让人回味的很 简单的一句话来说: 把用户输入的东西放在了URL里, 并且可以让服务端读取并处理, 恰巧encode方法没有按照’想象’把&amp;符…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2018-03-28-dont-believe-consumer-input/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2018-03-28-dont-believe-consumer-input/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="论&#39;永远不要相信用户的输入&#39;">
+		<meta property="og:description" content="背景 前不久生产了一个新鲜的bug, 也是因为这个bug的影响让人不悦, 所以我想记录下来, 也算是给自己一个提醒, 并且关于这个bug, 也可以说是一个老生常谈的话题但是却似乎让人回味的很 简单的一句话来说: 把用户输入的东西放在了URL里, 并且可以让服务端读取并处理, 恰巧encode方法没有按照’想象’把&amp;符…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="论&#39;永远不要相信用户的输入&#39;">
+		<meta name="twitter:description" content="背景 前不久生产了一个新鲜的bug, 也是因为这个bug的影响让人不悦, 所以我想记录下来, 也算是给自己一个提醒, 并且关于这个bug, 也可以说是一个老生常谈的话题但是却似乎让人回味的很 简单的一句话来说: 把用户输入的东西放在了URL里, 并且可以让服务端读取并处理, 恰巧encode方法没有按照’想象’把&amp;符…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/#article","url":"https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/","description":"背景 前不久生产了一个新鲜的bug, 也是因为这个bug的影响让人不悦, 所以我想记录下来, 也算是给自己一个提醒, 并且关于这个bug, 也可以说是一个老生常谈的话题但是却似乎让人回味的很 简单的一句话来说: 把用户输入的东西放在了URL里, 并且可以让服务端读取并处理, 恰巧encode方法没有按照’想象’把\u0026符…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"论'永远不要相信用户的输入'","datePublished":"2018-03-28T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2018-03-28-dont-believe-consumer-input/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["security"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>论&#39;永远不要相信用户的输入&#39;</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2018-03-28">28 March 2018</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/security/" class="post-tag">Security</a></li>
@@ -1188,7 +1205,7 @@ ShellShock漏洞可以直接在Bash支持的Web CGI环境下远程执行任意�
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2018-03-28-dont-believe-consumer-input/` was built on 2026-11-30T04:22:26.452Z -->
+		<!-- This page `/en/blog/2018-03-28-dont-believe-consumer-input/` was built on 2026-11-30T06:57:17.124Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

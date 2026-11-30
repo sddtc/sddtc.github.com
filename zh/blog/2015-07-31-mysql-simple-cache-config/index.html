@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>MYSQL服务器端的高级优化实践</title>
-		<meta name="description" content="个人博客.">
+		<title>MYSQL服务器端的高级优化实践 | 大蜕</title>
+		<meta name="description" content="背景: 因为资源争用的问题,跑数据和业务的query迟迟很难执行完毕，都相对比较紧急，吃饭的运维的同学看到我的屏幕，说了一句。。mysql配置查询缓存了吗。。真是一语惊醒。。 解决方式： 上网查询了配置mysql缓存的方法，希望能1.检测服务器是否正确配置了缓存机制2.如果没有赶紧配上3.代码层面是解决的下一步方案，…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-07-31-mysql-simple-cache-config/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="MYSQL服务器端的高级优化实践">
+		<meta property="og:description" content="背景: 因为资源争用的问题,跑数据和业务的query迟迟很难执行完毕，都相对比较紧急，吃饭的运维的同学看到我的屏幕，说了一句。。mysql配置查询缓存了吗。。真是一语惊醒。。 解决方式： 上网查询了配置mysql缓存的方法，希望能1.检测服务器是否正确配置了缓存机制2.如果没有赶紧配上3.代码层面是解决的下一步方案，…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="MYSQL服务器端的高级优化实践">
+		<meta name="twitter:description" content="背景: 因为资源争用的问题,跑数据和业务的query迟迟很难执行完毕，都相对比较紧急，吃饭的运维的同学看到我的屏幕，说了一句。。mysql配置查询缓存了吗。。真是一语惊醒。。 解决方式： 上网查询了配置mysql缓存的方法，希望能1.检测服务器是否正确配置了缓存机制2.如果没有赶紧配上3.代码层面是解决的下一步方案，…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/#article","url":"https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/","description":"背景: 因为资源争用的问题,跑数据和业务的query迟迟很难执行完毕，都相对比较紧急，吃饭的运维的同学看到我的屏幕，说了一句。。mysql配置查询缓存了吗。。真是一语惊醒。。 解决方式： 上网查询了配置mysql缓存的方法，希望能1.检测服务器是否正确配置了缓存机制2.如果没有赶紧配上3.代码层面是解决的下一步方案，…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"MYSQL服务器端的高级优化实践","datePublished":"2015-07-31T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-07-31-mysql-simple-cache-config/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mysql"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>MYSQL服务器端的高级优化实践</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-07-31">31 July 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/mysql/" class="post-tag">mysql</a></li>
@@ -1223,7 +1240,7 @@ mysql<span class="token operator">></span><span class="token keyword">set</span>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-07-31-mysql-simple-cache-config/` was built on 2026-11-30T04:21:57.542Z -->
+		<!-- This page `/zh/blog/2015-07-31-mysql-simple-cache-config/` was built on 2026-11-30T06:56:59.464Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>登录系统的蜕变之路</title>
-		<meta name="description" content="个人博客.">
+		<title>登录系统的蜕变之路 | 大蜕</title>
+		<meta name="description" content="“破壳而出是小鸡的生命哲学，打破旧有的阻碍和桎梏，因而得以获得新生” 一来自网络 某房产领域的大型在线网站日增用户大概是五千，网站支持用户不需要登录就能搜索，浏览，分享自己心仪的房产。如果你需要咨询房屋的中介，则需要通过登录来完成一些定制化需求：填写申请租房信息， 申请租赁商铺，对自己正在出售的房屋进行数据观测等… …">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2021-03-28-new-sso-platform/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="登录系统的蜕变之路">
+		<meta property="og:description" content="“破壳而出是小鸡的生命哲学，打破旧有的阻碍和桎梏，因而得以获得新生” 一来自网络 某房产领域的大型在线网站日增用户大概是五千，网站支持用户不需要登录就能搜索，浏览，分享自己心仪的房产。如果你需要咨询房屋的中介，则需要通过登录来完成一些定制化需求：填写申请租房信息， 申请租赁商铺，对自己正在出售的房屋进行数据观测等… …">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="登录系统的蜕变之路">
+		<meta name="twitter:description" content="“破壳而出是小鸡的生命哲学，打破旧有的阻碍和桎梏，因而得以获得新生” 一来自网络 某房产领域的大型在线网站日增用户大概是五千，网站支持用户不需要登录就能搜索，浏览，分享自己心仪的房产。如果你需要咨询房屋的中介，则需要通过登录来完成一些定制化需求：填写申请租房信息， 申请租赁商铺，对自己正在出售的房屋进行数据观测等… …">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/#article","url":"https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/","description":"“破壳而出是小鸡的生命哲学，打破旧有的阻碍和桎梏，因而得以获得新生” 一来自网络 某房产领域的大型在线网站日增用户大概是五千，网站支持用户不需要登录就能搜索，浏览，分享自己心仪的房产。如果你需要咨询房屋的中介，则需要通过登录来完成一些定制化需求：填写申请租房信息， 申请租赁商铺，对自己正在出售的房屋进行数据观测等… …","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"登录系统的蜕变之路","datePublished":"2021-03-28T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2021-03-28-new-sso-platform/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["auth"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>登录系统的蜕变之路</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2021-03-28">28 March 2021</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/auth/" class="post-tag">auth</a></li>
@@ -1240,7 +1257,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2021-03-28-new-sso-platform/` was built on 2026-11-30T04:22:18.527Z -->
+		<!-- This page `/zh/blog/2021-03-28-new-sso-platform/` was built on 2026-11-30T06:57:12.245Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>解读 word2vec 项目</title>
-		<meta name="description" content="个人博客.">
+		<title>解读 word2vec 项目 | 大蜕</title>
+		<meta name="description" content="什么是 word2vec 在2013年8月20日，google将该工具发布在 https://code.google.com/p/word2vec/上 它用来在使用深度学习算法之前预处理文本,把文本变成深度学习能够理解的向量形式 结果采用余弦值的形式，越接近1表示词语相似度越高 Word2vec的赞誉极高，被称为20…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-11-26-google-word2vec/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="解读 word2vec 项目">
+		<meta property="og:description" content="什么是 word2vec 在2013年8月20日，google将该工具发布在 https://code.google.com/p/word2vec/上 它用来在使用深度学习算法之前预处理文本,把文本变成深度学习能够理解的向量形式 结果采用余弦值的形式，越接近1表示词语相似度越高 Word2vec的赞誉极高，被称为20…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="解读 word2vec 项目">
+		<meta name="twitter:description" content="什么是 word2vec 在2013年8月20日，google将该工具发布在 https://code.google.com/p/word2vec/上 它用来在使用深度学习算法之前预处理文本,把文本变成深度学习能够理解的向量形式 结果采用余弦值的形式，越接近1表示词语相似度越高 Word2vec的赞誉极高，被称为20…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/#article","url":"https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/","description":"什么是 word2vec 在2013年8月20日，google将该工具发布在 https://code.google.com/p/word2vec/上 它用来在使用深度学习算法之前预处理文本,把文本变成深度学习能够理解的向量形式 结果采用余弦值的形式，越接近1表示词语相似度越高 Word2vec的赞誉极高，被称为20…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"解读 word2vec 项目","datePublished":"2015-11-26T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-11-26-google-word2vec/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["algorithm","word2vec"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>解读 word2vec 项目</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-11-26">26 November 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/algorithm/" class="post-tag">algorithm</a></li>
@@ -1168,7 +1185,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-11-26-google-word2vec/` was built on 2026-11-30T04:21:57.607Z -->
+		<!-- This page `/zh/blog/2015-11-26-google-word2vec/` was built on 2026-11-30T06:56:59.512Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

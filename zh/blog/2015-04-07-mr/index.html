@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>非常重要的 MapReduce 本质理解</title>
-		<meta name="description" content="个人博客.">
+		<title>非常重要的 MapReduce 本质理解 | 大蜕</title>
+		<meta name="description" content="此处必须引入一段写的非常彻底的文章片段: &quot; 首先讲讲物理实体，参入mapreduce作业执行涉及4个独立的实体： 客户端（client）：编写mapreduce程序，配置作业，提交作业，这就是程序员完成的工作； JobTracker：初始化作业，分配作业，与TaskTracker通信，协调整个作业的执行； Task…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2015-04-07-mr/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-04-07-mr/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-04-07-mr/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-04-07-mr/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="非常重要的 MapReduce 本质理解">
+		<meta property="og:description" content="此处必须引入一段写的非常彻底的文章片段: &quot; 首先讲讲物理实体，参入mapreduce作业执行涉及4个独立的实体： 客户端（client）：编写mapreduce程序，配置作业，提交作业，这就是程序员完成的工作； JobTracker：初始化作业，分配作业，与TaskTracker通信，协调整个作业的执行； Task…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2015-04-07-mr/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="非常重要的 MapReduce 本质理解">
+		<meta name="twitter:description" content="此处必须引入一段写的非常彻底的文章片段: &quot; 首先讲讲物理实体，参入mapreduce作业执行涉及4个独立的实体： 客户端（client）：编写mapreduce程序，配置作业，提交作业，这就是程序员完成的工作； JobTracker：初始化作业，分配作业，与TaskTracker通信，协调整个作业的执行； Task…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2015-04-07-mr/#article","url":"https://www.sddtc.florist/zh/blog/2015-04-07-mr/","description":"此处必须引入一段写的非常彻底的文章片段: \" 首先讲讲物理实体，参入mapreduce作业执行涉及4个独立的实体： 客户端（client）：编写mapreduce程序，配置作业，提交作业，这就是程序员完成的工作； JobTracker：初始化作业，分配作业，与TaskTracker通信，协调整个作业的执行； Task…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"非常重要的 MapReduce 本质理解","datePublished":"2015-04-07T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2015-04-07-mr/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mapreduce"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>非常重要的 MapReduce 本质理解</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-04-07">07 April 2015</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/mapreduce/" class="post-tag">mapreduce</a></li>
@@ -1190,7 +1207,7 @@ Hdfs：保存作业的数据、配置信息等等，最后的结果也是保存�
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2015-04-07-mr/` was built on 2026-11-30T04:21:57.495Z -->
+		<!-- This page `/zh/blog/2015-04-07-mr/` was built on 2026-11-30T06:56:59.414Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

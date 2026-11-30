@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Terraform基础设施即代码的概念理解</title>
-		<meta name="description" content="个人博客.">
+		<title>Terraform基础设施即代码的概念理解 | 大蜕</title>
+		<meta name="description" content="背景 看到基础设施即代码这个词的时候,老实说眼前一亮,有机会接触到了Terraform这个框架,了解了为什么要用,这个是做什么的,和我们该怎么去利用这个工具. 在微服务非常流行的时代,所有一切过去需要基于物理机才能部署的服务开始虚拟云化,这样,拥有不同粒度的服务可以使用定制化的环境,可分配,可修改,可扩展和高利用. …">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-01-12-introduction-terraform/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-01-12-introduction-terraform/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Terraform基础设施即代码的概念理解">
+		<meta property="og:description" content="背景 看到基础设施即代码这个词的时候,老实说眼前一亮,有机会接触到了Terraform这个框架,了解了为什么要用,这个是做什么的,和我们该怎么去利用这个工具. 在微服务非常流行的时代,所有一切过去需要基于物理机才能部署的服务开始虚拟云化,这样,拥有不同粒度的服务可以使用定制化的环境,可分配,可修改,可扩展和高利用. …">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Terraform基础设施即代码的概念理解">
+		<meta name="twitter:description" content="背景 看到基础设施即代码这个词的时候,老实说眼前一亮,有机会接触到了Terraform这个框架,了解了为什么要用,这个是做什么的,和我们该怎么去利用这个工具. 在微服务非常流行的时代,所有一切过去需要基于物理机才能部署的服务开始虚拟云化,这样,拥有不同粒度的服务可以使用定制化的环境,可分配,可修改,可扩展和高利用. …">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/#article","url":"https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/","description":"背景 看到基础设施即代码这个词的时候,老实说眼前一亮,有机会接触到了Terraform这个框架,了解了为什么要用,这个是做什么的,和我们该怎么去利用这个工具. 在微服务非常流行的时代,所有一切过去需要基于物理机才能部署的服务开始虚拟云化,这样,拥有不同粒度的服务可以使用定制化的环境,可分配,可修改,可扩展和高利用. …","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Terraform基础设施即代码的概念理解","datePublished":"2017-01-12T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-01-12-introduction-terraform/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["terraform"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Terraform基础设施即代码的概念理解</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-01-12">12 January 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/terraform/" class="post-tag">terraform</a></li>
@@ -1152,7 +1169,7 @@ Terraform是Go语言编写的一个工具,集成了AWS等云服务接口和实�
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-01-12-introduction-terraform/` was built on 2026-11-30T04:22:26.412Z -->
+		<!-- This page `/en/blog/2017-01-12-introduction-terraform/` was built on 2026-11-30T06:57:17.091Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

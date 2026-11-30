@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Impala和Hive的异同比较</title>
-		<meta name="description" content="个人博客.">
+		<title>Impala和Hive的异同比较 | 大蜕</title>
+		<meta name="description" content="Impala相对于Hive所使用的优化技术 1.没有使用MapReduce进行并行计算，虽然MapReduce是非常好的并行计算框架，但它更多的面向批处理模式，而不是面向交互式的SQL执行。与MapReduce相比：Impala把整个查询分成一执行计划树，而不是一连串的MapReduce任务，在分发执行计划后，Imp…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-04-29-about-impala-and-hive/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-04-29-about-impala-and-hive/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Impala和Hive的异同比较">
+		<meta property="og:description" content="Impala相对于Hive所使用的优化技术 1.没有使用MapReduce进行并行计算，虽然MapReduce是非常好的并行计算框架，但它更多的面向批处理模式，而不是面向交互式的SQL执行。与MapReduce相比：Impala把整个查询分成一执行计划树，而不是一连串的MapReduce任务，在分发执行计划后，Imp…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Impala和Hive的异同比较">
+		<meta name="twitter:description" content="Impala相对于Hive所使用的优化技术 1.没有使用MapReduce进行并行计算，虽然MapReduce是非常好的并行计算框架，但它更多的面向批处理模式，而不是面向交互式的SQL执行。与MapReduce相比：Impala把整个查询分成一执行计划树，而不是一连串的MapReduce任务，在分发执行计划后，Imp…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/#article","url":"https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/","description":"Impala相对于Hive所使用的优化技术 1.没有使用MapReduce进行并行计算，虽然MapReduce是非常好的并行计算框架，但它更多的面向批处理模式，而不是面向交互式的SQL执行。与MapReduce相比：Impala把整个查询分成一执行计划树，而不是一连串的MapReduce任务，在分发执行计划后，Imp…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Impala和Hive的异同比较","datePublished":"2015-04-29T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-04-29-about-impala-and-hive/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["hive","impala"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Impala和Hive的异同比较</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-04-29">29 April 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/hive/" class="post-tag">hive</a></li>
@@ -1186,7 +1203,7 @@ alter table test add <span class="token builtin">columns</span> <span class="tok
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-04-29-about-impala-and-hive/` was built on 2026-11-30T04:22:26.229Z -->
+		<!-- This page `/en/blog/2015-04-29-about-impala-and-hive/` was built on 2026-11-30T06:57:16.923Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

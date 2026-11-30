@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>RBAC 与 ABAC</title>
-		<meta name="description" content="个人博客.">
+		<title>RBAC 与 ABAC | 大蜕</title>
+		<meta name="description" content="ABAC 还是 RBAC ? Role Based Access Control 是从 1970 年发起的，被行业很好的接受并成为业内标准。然而伴随着 Attribute Based Access Control 的到来，许多公司将注意力转移到 ABAC 上来，因为他们体会到了这种粒度更加细致的权限分配所带来的优势。…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2019-09-10-rbac-and-abac/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="RBAC 与 ABAC">
+		<meta property="og:description" content="ABAC 还是 RBAC ? Role Based Access Control 是从 1970 年发起的，被行业很好的接受并成为业内标准。然而伴随着 Attribute Based Access Control 的到来，许多公司将注意力转移到 ABAC 上来，因为他们体会到了这种粒度更加细致的权限分配所带来的优势。…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="RBAC 与 ABAC">
+		<meta name="twitter:description" content="ABAC 还是 RBAC ? Role Based Access Control 是从 1970 年发起的，被行业很好的接受并成为业内标准。然而伴随着 Attribute Based Access Control 的到来，许多公司将注意力转移到 ABAC 上来，因为他们体会到了这种粒度更加细致的权限分配所带来的优势。…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/#article","url":"https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/","description":"ABAC 还是 RBAC ? Role Based Access Control 是从 1970 年发起的，被行业很好的接受并成为业内标准。然而伴随着 Attribute Based Access Control 的到来，许多公司将注意力转移到 ABAC 上来，因为他们体会到了这种粒度更加细致的权限分配所带来的优势。…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"RBAC 与 ABAC","datePublished":"2019-09-10T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2019-09-10-rbac-and-abac/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["auth"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>RBAC 与 ABAC</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2019-09-10">10 September 2019</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/auth/" class="post-tag">auth</a></li>
@@ -1179,7 +1196,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2019-09-10-rbac-and-abac/` was built on 2026-11-30T04:21:57.788Z -->
+		<!-- This page `/zh/blog/2019-09-10-rbac-and-abac/` was built on 2026-11-30T06:56:59.667Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

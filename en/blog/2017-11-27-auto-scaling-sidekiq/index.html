@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Sidekiq的How to autoscale instances depending upon Sidekiq queue size</title>
-		<meta name="description" content="个人博客.">
+		<title>Sidekiq的How to autoscale instances depending upon Sidekiq queue size | 大蜕</title>
+		<meta name="description" content="背景 事情的起因是Jerry给过我一个Comment, 当我们的程序实现了AWS的Scaling-Policy时, Sidekiq能否在收缩时优雅的停止保证数据不丢失呢? 于是查阅了一些资料, 看到了一些有趣的东西 解决方法 Auto Scaling supports sending Amazon SNS notif…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-11-27-auto-scaling-sidekiq/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-11-27-auto-scaling-sidekiq/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Sidekiq的How to autoscale instances depending upon Sidekiq queue size">
+		<meta property="og:description" content="背景 事情的起因是Jerry给过我一个Comment, 当我们的程序实现了AWS的Scaling-Policy时, Sidekiq能否在收缩时优雅的停止保证数据不丢失呢? 于是查阅了一些资料, 看到了一些有趣的东西 解决方法 Auto Scaling supports sending Amazon SNS notif…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Sidekiq的How to autoscale instances depending upon Sidekiq queue size">
+		<meta name="twitter:description" content="背景 事情的起因是Jerry给过我一个Comment, 当我们的程序实现了AWS的Scaling-Policy时, Sidekiq能否在收缩时优雅的停止保证数据不丢失呢? 于是查阅了一些资料, 看到了一些有趣的东西 解决方法 Auto Scaling supports sending Amazon SNS notif…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/#article","url":"https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/","description":"背景 事情的起因是Jerry给过我一个Comment, 当我们的程序实现了AWS的Scaling-Policy时, Sidekiq能否在收缩时优雅的停止保证数据不丢失呢? 于是查阅了一些资料, 看到了一些有趣的东西 解决方法 Auto Scaling supports sending Amazon SNS notif…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Sidekiq的How to autoscale instances depending upon Sidekiq queue size","datePublished":"2017-11-27T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-11-27-auto-scaling-sidekiq/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["devops"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Sidekiq的How to autoscale instances depending upon Sidekiq queue size</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-11-27">27 November 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/devops/" class="post-tag">DevOps</a></li>
@@ -1188,7 +1205,7 @@ When the busy jobs sum becomes 0 then we will call complete lifecycle action hoo
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-11-27-auto-scaling-sidekiq/` was built on 2026-11-30T04:22:26.441Z -->
+		<!-- This page `/en/blog/2017-11-27-auto-scaling-sidekiq/` was built on 2026-11-30T06:57:17.115Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

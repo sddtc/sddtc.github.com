@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>关于 Java 泛型特性的理解</title>
-		<meta name="description" content="个人博客.">
+		<title>关于 Java 泛型特性的理解 | 大蜕</title>
+		<meta name="description" content="java泛型的优势 泛型的好处是在编译的时候检查类型安全，确保你只能把正确类型的对象放入集合中，避免了在运行时出现ClassCastException。 泛型是通过类型擦除来实现的，编译器在编译时擦除了所有类型相关的信息，所以在运行时不存在任何类型相关的信息。 例如List 在运行时仅用一个List来表示。这样做的目…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-12-22-day-day-up-for-silent/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-12-22-day-day-up-for-silent/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="关于 Java 泛型特性的理解">
+		<meta property="og:description" content="java泛型的优势 泛型的好处是在编译的时候检查类型安全，确保你只能把正确类型的对象放入集合中，避免了在运行时出现ClassCastException。 泛型是通过类型擦除来实现的，编译器在编译时擦除了所有类型相关的信息，所以在运行时不存在任何类型相关的信息。 例如List 在运行时仅用一个List来表示。这样做的目…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="关于 Java 泛型特性的理解">
+		<meta name="twitter:description" content="java泛型的优势 泛型的好处是在编译的时候检查类型安全，确保你只能把正确类型的对象放入集合中，避免了在运行时出现ClassCastException。 泛型是通过类型擦除来实现的，编译器在编译时擦除了所有类型相关的信息，所以在运行时不存在任何类型相关的信息。 例如List 在运行时仅用一个List来表示。这样做的目…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/#article","url":"https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/","description":"java泛型的优势 泛型的好处是在编译的时候检查类型安全，确保你只能把正确类型的对象放入集合中，避免了在运行时出现ClassCastException。 泛型是通过类型擦除来实现的，编译器在编译时擦除了所有类型相关的信息，所以在运行时不存在任何类型相关的信息。 例如List 在运行时仅用一个List来表示。这样做的目…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"关于 Java 泛型特性的理解","datePublished":"2015-12-22T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-12-22-day-day-up-for-silent/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>关于 Java 泛型特性的理解</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-12-22">22 December 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/java/" class="post-tag">Java</a></li>
@@ -1171,7 +1188,7 @@ objectList = stringList;  //compilation error incompatible types</String></Objec
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-12-22-day-day-up-for-silent/` was built on 2026-11-30T04:22:26.362Z -->
+		<!-- This page `/en/blog/2015-12-22-day-day-up-for-silent/` was built on 2026-11-30T06:57:17.050Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>新浪微博自动登录脚本</title>
-		<meta name="description" content="个人博客.">
+		<title>新浪微博自动登录脚本 | 大蜕</title>
+		<meta name="description" content="背景 使用过weibo第三方登录api的人都知道在获取code值时,一般都需要手动打开浏览器获得跳转之后的地址,例如 因为单纯用 这样的方式无法正常的跳转,为此我曾保存过一个博主 byrain 的博文,他可以自动获取code的值,然而今天查看书签的时候突然发现他的博客更换主题文章都404了,于是想在此记录他曾记录的片…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-04-25-weibo-auto-get-code-login/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-04-25-weibo-auto-get-code-login/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="新浪微博自动登录脚本">
+		<meta property="og:description" content="背景 使用过weibo第三方登录api的人都知道在获取code值时,一般都需要手动打开浏览器获得跳转之后的地址,例如 因为单纯用 这样的方式无法正常的跳转,为此我曾保存过一个博主 byrain 的博文,他可以自动获取code的值,然而今天查看书签的时候突然发现他的博客更换主题文章都404了,于是想在此记录他曾记录的片…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="新浪微博自动登录脚本">
+		<meta name="twitter:description" content="背景 使用过weibo第三方登录api的人都知道在获取code值时,一般都需要手动打开浏览器获得跳转之后的地址,例如 因为单纯用 这样的方式无法正常的跳转,为此我曾保存过一个博主 byrain 的博文,他可以自动获取code的值,然而今天查看书签的时候突然发现他的博客更换主题文章都404了,于是想在此记录他曾记录的片…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/#article","url":"https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/","description":"背景 使用过weibo第三方登录api的人都知道在获取code值时,一般都需要手动打开浏览器获得跳转之后的地址,例如 因为单纯用 这样的方式无法正常的跳转,为此我曾保存过一个博主 byrain 的博文,他可以自动获取code的值,然而今天查看书签的时候突然发现他的博客更换主题文章都404了,于是想在此记录他曾记录的片…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"新浪微博自动登录脚本","datePublished":"2017-04-25T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2017-04-25-weibo-auto-get-code-login/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["automation"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>新浪微博自动登录脚本</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-04-25">25 April 2017</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/automation/" class="post-tag">Automation</a></li>
@@ -1291,7 +1308,7 @@ def get_password_rsa(USER_PSWD, PUBKEY, servertime, nonce):
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2017-04-25-weibo-auto-get-code-login/` was built on 2026-11-30T04:22:26.425Z -->
+		<!-- This page `/en/blog/2017-04-25-weibo-auto-get-code-login/` was built on 2026-11-30T06:57:17.102Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

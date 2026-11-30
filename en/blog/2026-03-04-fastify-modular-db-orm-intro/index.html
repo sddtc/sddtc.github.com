@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Fastify 模块化项目实战(三) — 使用 prisma</title>
-		<meta name="description" content="个人博客.">
+		<title>Fastify 模块化项目实战(三) — 使用 prisma | 大蜕</title>
+		<meta name="description" content="在搭建模块的时候, 与数据库进行交互是很常见的场景; 因为如果你的模块是与业务相关, 那么存储用户数据是重要的一环; 虽然openclaw的memory策略很聪明, 用md文件进行存储; 然而大部分的系统, 关系型数据库依然是非常趁手的工具; 对于使用TypeScript的项目来说，Prisma已经成为最受欢迎的OR…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2026-03-04-fastify-modular-db-orm-intro/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2026-03-04-fastify-modular-db-orm-intro/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Fastify 模块化项目实战(三) — 使用 prisma">
+		<meta property="og:description" content="在搭建模块的时候, 与数据库进行交互是很常见的场景; 因为如果你的模块是与业务相关, 那么存储用户数据是重要的一环; 虽然openclaw的memory策略很聪明, 用md文件进行存储; 然而大部分的系统, 关系型数据库依然是非常趁手的工具; 对于使用TypeScript的项目来说，Prisma已经成为最受欢迎的OR…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Fastify 模块化项目实战(三) — 使用 prisma">
+		<meta name="twitter:description" content="在搭建模块的时候, 与数据库进行交互是很常见的场景; 因为如果你的模块是与业务相关, 那么存储用户数据是重要的一环; 虽然openclaw的memory策略很聪明, 用md文件进行存储; 然而大部分的系统, 关系型数据库依然是非常趁手的工具; 对于使用TypeScript的项目来说，Prisma已经成为最受欢迎的OR…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/#article","url":"https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/","description":"在搭建模块的时候, 与数据库进行交互是很常见的场景; 因为如果你的模块是与业务相关, 那么存储用户数据是重要的一环; 虽然openclaw的memory策略很聪明, 用md文件进行存储; 然而大部分的系统, 关系型数据库依然是非常趁手的工具; 对于使用TypeScript的项目来说，Prisma已经成为最受欢迎的OR…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Fastify 模块化项目实战(三) — 使用 prisma","datePublished":"2026-03-04T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2026-03-04-fastify-modular-db-orm-intro/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["Fastify","Typescript","ESM","数据库"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Fastify 模块化项目实战(三) — 使用 prisma</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2026-03-04">04 March 2026</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/Fastify/" class="post-tag">Fastify</a></li>
@@ -1344,7 +1361,7 @@ generator postClient <span class="token punctuation">{</span>
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2026-03-04-fastify-modular-db-orm-intro/` was built on 2026-11-30T04:22:50.408Z -->
+		<!-- This page `/en/blog/2026-03-04-fastify-modular-db-orm-intro/` was built on 2026-11-30T06:57:33.332Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

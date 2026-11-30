@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Twitter 高性能分布式日志系统架构解析</title>
-		<meta name="description" content="个人博客.">
+		<title>Twitter 高性能分布式日志系统架构解析 | 大蜕</title>
+		<meta name="description" content="本文是关于Twitter 分布式日志系统 DistributedLog/BookKeeper的摘要 Manhattan（Twitter的最终一致性分布式Key/Value数据库） 1.可以使用日志来序列化所有的请求。co-ordinator 将请求写到日志中。所有的 replicas 从日志中按顺序读取请求，并修改本…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-12-29-twitter-log-bookkeeper/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-12-29-twitter-log-bookkeeper/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Twitter 高性能分布式日志系统架构解析">
+		<meta property="og:description" content="本文是关于Twitter 分布式日志系统 DistributedLog/BookKeeper的摘要 Manhattan（Twitter的最终一致性分布式Key/Value数据库） 1.可以使用日志来序列化所有的请求。co-ordinator 将请求写到日志中。所有的 replicas 从日志中按顺序读取请求，并修改本…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Twitter 高性能分布式日志系统架构解析">
+		<meta name="twitter:description" content="本文是关于Twitter 分布式日志系统 DistributedLog/BookKeeper的摘要 Manhattan（Twitter的最终一致性分布式Key/Value数据库） 1.可以使用日志来序列化所有的请求。co-ordinator 将请求写到日志中。所有的 replicas 从日志中按顺序读取请求，并修改本…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/#article","url":"https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/","description":"本文是关于Twitter 分布式日志系统 DistributedLog/BookKeeper的摘要 Manhattan（Twitter的最终一致性分布式Key/Value数据库） 1.可以使用日志来序列化所有的请求。co-ordinator 将请求写到日志中。所有的 replicas 从日志中按顺序读取请求，并修改本…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Twitter 高性能分布式日志系统架构解析","datePublished":"2015-12-29T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-12-29-twitter-log-bookkeeper/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["log"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Twitter 高性能分布式日志系统架构解析</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-12-29">29 December 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/log/" class="post-tag">log</a></li>
@@ -1163,7 +1180,7 @@ Writes 和 tailing reads 在意的是延时 (latency)，因为它关系到一个
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-12-29-twitter-log-bookkeeper/` was built on 2026-11-30T04:22:26.375Z -->
+		<!-- This page `/en/blog/2015-12-29-twitter-log-bookkeeper/` was built on 2026-11-30T06:57:17.060Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

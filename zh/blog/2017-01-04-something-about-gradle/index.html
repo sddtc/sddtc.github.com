@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>关于 Gradle 打 jar 包解决方案</title>
-		<meta name="description" content="个人博客.">
+		<title>关于 Gradle 打 jar 包解决方案 | 大蜕</title>
+		<meta name="description" content="感谢周围的人让我接触到了gradle,从此我要和maven说再见. 用gradle打一个包含依赖的可运行Jar包. 说明: 这样打包并不包含配置文件,如logback.xml, 接下来我会实践一种优雅的打配置文件包方式. 今天我发现用 jar 命令就可以推翻上面的方式: 这样执行 gradle clean build…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2017-01-04-something-about-gradle/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="关于 Gradle 打 jar 包解决方案">
+		<meta property="og:description" content="感谢周围的人让我接触到了gradle,从此我要和maven说再见. 用gradle打一个包含依赖的可运行Jar包. 说明: 这样打包并不包含配置文件,如logback.xml, 接下来我会实践一种优雅的打配置文件包方式. 今天我发现用 jar 命令就可以推翻上面的方式: 这样执行 gradle clean build…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="关于 Gradle 打 jar 包解决方案">
+		<meta name="twitter:description" content="感谢周围的人让我接触到了gradle,从此我要和maven说再见. 用gradle打一个包含依赖的可运行Jar包. 说明: 这样打包并不包含配置文件,如logback.xml, 接下来我会实践一种优雅的打配置文件包方式. 今天我发现用 jar 命令就可以推翻上面的方式: 这样执行 gradle clean build…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/#article","url":"https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/","description":"感谢周围的人让我接触到了gradle,从此我要和maven说再见. 用gradle打一个包含依赖的可运行Jar包. 说明: 这样打包并不包含配置文件,如logback.xml, 接下来我会实践一种优雅的打配置文件包方式. 今天我发现用 jar 命令就可以推翻上面的方式: 这样执行 gradle clean build…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"关于 Gradle 打 jar 包解决方案","datePublished":"2017-01-04T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2017-01-04-something-about-gradle/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["gradle"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>关于 Gradle 打 jar 包解决方案</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2017-01-04">04 January 2017</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/gradle/" class="post-tag">gradle</a></li>
@@ -1170,7 +1187,7 @@ task <span class="token function">runnbaleJar</span><span class="token punctuati
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2017-01-04-something-about-gradle/` was built on 2026-11-30T04:21:57.669Z -->
+		<!-- This page `/zh/blog/2017-01-04-something-about-gradle/` was built on 2026-11-30T06:56:59.569Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

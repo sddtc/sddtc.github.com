@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>URLDecoder 处理文件的 case 小记</title>
-		<meta name="description" content="个人博客.">
+		<title>URLDecoder 处理文件的 case 小记 | 大蜕</title>
+		<meta name="description" content="情景说明： 处理日志文件数据，程序会将url解码，解码时抛出异常：URLDecoder: Illegal hex characters in escape (%) pattern For input String &#39;&lt; ’ or &#39;= ’ or ‘&lt;a’ 一般我们会将url解码之后持久化，例如、把%23解码为#，把%…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-12-02-java-urldecoder-decode/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-12-02-java-urldecoder-decode/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="URLDecoder 处理文件的 case 小记">
+		<meta property="og:description" content="情景说明： 处理日志文件数据，程序会将url解码，解码时抛出异常：URLDecoder: Illegal hex characters in escape (%) pattern For input String &#39;&lt; ’ or &#39;= ’ or ‘&lt;a’ 一般我们会将url解码之后持久化，例如、把%23解码为#，把%…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="URLDecoder 处理文件的 case 小记">
+		<meta name="twitter:description" content="情景说明： 处理日志文件数据，程序会将url解码，解码时抛出异常：URLDecoder: Illegal hex characters in escape (%) pattern For input String &#39;&lt; ’ or &#39;= ’ or ‘&lt;a’ 一般我们会将url解码之后持久化，例如、把%23解码为#，把%…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/#article","url":"https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/","description":"情景说明： 处理日志文件数据，程序会将url解码，解码时抛出异常：URLDecoder: Illegal hex characters in escape (%) pattern For input String '\u003c ’ or '= ’ or ‘\u003ca’ 一般我们会将url解码之后持久化，例如、把%23解码为#，把%…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"URLDecoder 处理文件的 case 小记","datePublished":"2015-12-02T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-12-02-java-urldecoder-decode/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["java"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>URLDecoder 处理文件的 case 小记</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-12-02">02 December 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/java/" class="post-tag">Java</a></li>
@@ -1163,7 +1180,7 @@ url <span class="token operator">=</span> <span class="token class-name">URLDeco
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-12-02-java-urldecoder-decode/` was built on 2026-11-30T04:22:26.342Z -->
+		<!-- This page `/en/blog/2015-12-02-java-urldecoder-decode/` was built on 2026-11-30T06:57:17.038Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

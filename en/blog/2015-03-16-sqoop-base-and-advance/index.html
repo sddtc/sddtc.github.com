@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Sqoop基本使用要点和mysql相关的一个Tip</title>
-		<meta name="description" content="个人博客.">
+		<title>Sqoop基本使用要点和mysql相关的一个Tip | 大蜕</title>
+		<meta name="description" content="sqoop 相关命令使用: sqoop的export命令（hdfs—&gt;mysql) 导出操作有几点需要注意的地方： 1.数据库导入表的用户权限问题，sqoop报错可能提示是总有个未关闭的流和error reading database 2.确保hdfs文件的列数量和mysql表一致 3.hdfs文件字段之间的分隔符只…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2015-03-16-sqoop-base-and-advance/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2015-03-16-sqoop-base-and-advance/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Sqoop基本使用要点和mysql相关的一个Tip">
+		<meta property="og:description" content="sqoop 相关命令使用: sqoop的export命令（hdfs—&gt;mysql) 导出操作有几点需要注意的地方： 1.数据库导入表的用户权限问题，sqoop报错可能提示是总有个未关闭的流和error reading database 2.确保hdfs文件的列数量和mysql表一致 3.hdfs文件字段之间的分隔符只…">
+		<meta property="og:url" content="https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="Sqoop基本使用要点和mysql相关的一个Tip">
+		<meta name="twitter:description" content="sqoop 相关命令使用: sqoop的export命令（hdfs—&gt;mysql) 导出操作有几点需要注意的地方： 1.数据库导入表的用户权限问题，sqoop报错可能提示是总有个未关闭的流和error reading database 2.确保hdfs文件的列数量和mysql表一致 3.hdfs文件字段之间的分隔符只…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/#article","url":"https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/","description":"sqoop 相关命令使用: sqoop的export命令（hdfs—\u003emysql) 导出操作有几点需要注意的地方： 1.数据库导入表的用户权限问题，sqoop报错可能提示是总有个未关闭的流和error reading database 2.确保hdfs文件的列数量和mysql表一致 3.hdfs文件字段之间的分隔符只…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"Sqoop基本使用要点和mysql相关的一个Tip","datePublished":"2015-03-16T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/en/blog/2015-03-16-sqoop-base-and-advance/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["mysql"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>Sqoop基本使用要点和mysql相关的一个Tip</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2015-03-16">16 March 2015</time></li>
 			<li class="post-metadata-label">Tags:</li>
 			<li><a href="/en/tags/mysql/" class="post-tag">MySQL</a></li>
@@ -1175,7 +1192,7 @@ mysql<span class="token operator">></span>grant <span class="token keyword">all<
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/en/blog/2015-03-16-sqoop-base-and-advance/` was built on 2026-11-30T04:22:26.197Z -->
+		<!-- This page `/en/blog/2015-03-16-sqoop-base-and-advance/` was built on 2026-11-30T06:57:16.896Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>

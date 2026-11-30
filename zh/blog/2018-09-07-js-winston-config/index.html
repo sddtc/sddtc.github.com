@@ -1,18 +1,34 @@
 
 
+
+
+
+
 <!doctype html>
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>winston 日志设置指南</title>
-		<meta name="description" content="个人博客.">
+		<title>winston 日志设置指南 | 大蜕</title>
+		<meta name="description" content="背景 为了清晰的定位出错误堆栈, 我们通常会将 Error 的 stack 信息输出, 那么使用强大好用的 winston 组件时, 如何优雅的设置呢? 思路 我们的日志输出是 json 格式的, 但是直接将 Error Json化会隐藏 stack 的信息, 于是, 我们希望能将 Error.stack 附加到结果…">
 		<link rel="icon" href="/img/favicon.ico">
 		<meta name="generator" content="Eleventy v3.1.8">
+		
 		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/">
 		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/">
 		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2018-09-07-js-winston-config/">
-		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="winston 日志设置指南">
+		<meta property="og:description" content="背景 为了清晰的定位出错误堆栈, 我们通常会将 Error 的 stack 信息输出, 那么使用强大好用的 winston 组件时, 如何优雅的设置呢? 思路 我们的日志输出是 json 格式的, 但是直接将 Error Json化会隐藏 stack 的信息, 于是, 我们希望能将 Error.stack 附加到结果…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="winston 日志设置指南">
+		<meta name="twitter:description" content="背景 为了清晰的定位出错误堆栈, 我们通常会将 Error 的 stack 信息输出, 那么使用强大好用的 winston 组件时, 如何优雅的设置呢? 思路 我们的日志输出是 json 格式的, 但是直接将 Error Json化会隐藏 stack 的信息, 于是, 我们希望能将 Error.stack 附加到结果…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/#article","url":"https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/","description":"背景 为了清晰的定位出错误堆栈, 我们通常会将 Error 的 stack 信息输出, 那么使用强大好用的 winston 组件时, 如何优雅的设置呢? 思路 我们的日志输出是 json 格式的, 但是直接将 Error Json化会隐藏 stack 的信息, 于是, 我们希望能将 Error.stack 附加到结果…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"winston 日志设置指南","datePublished":"2018-09-07T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2018-09-07-js-winston-config/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["js"]}]}</script>
+		
 		
 		
 		<style>/* Defaults */
@@ -1098,12 +1114,13 @@ pre[class*="language-"] {
 			<div class="page-wrap">
 				<heading-anchors>
 					<div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		
 		
 		<h1>winston 日志设置指南</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
 			<li><time datetime="2018-09-07">07 September 2018</time></li>
 			<li class="post-metadata-label">标签:</li>
 			<li><a href="/zh/tags/js/" class="post-tag">js</a></li>
@@ -1205,7 +1222,7 @@ pre[class*="language-"] {
 		
 		<!-- Global site tag (gtag.js) - Google Analytics end -->
 
-		<!-- This page `/zh/blog/2018-09-07-js-winston-config/` was built on 2026-11-30T04:21:57.747Z -->
+		<!-- This page `/zh/blog/2018-09-07-js-winston-config/` was built on 2026-11-30T06:56:59.642Z -->
 		<script type="module" src="/dist/jLOExGGE9D.js"></script>
 	</body>
 </html>
