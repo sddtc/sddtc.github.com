@@ -3,19 +3,19 @@
   
   <title>sddtc&#39;s blog</title>
   <subtitle>recent 10 articles about software development, technology, and other things that I find interesting.</subtitle>
-  <link href="https://www.sddtc.florist/sddtc.github.com/feed.xml" rel="self" />
-  <link href="https://www.sddtc.florist/sddtc.github.com/" />
+  <link href="https://www.sddtc.florist/feed.xml" rel="self" />
+  <link href="https://www.sddtc.florist/" />
   <updated>2026-04-14T00:00:00Z</updated>
-  <id>https://www.sddtc.florist/sddtc.github.com/</id>
+  <id>https://www.sddtc.florist/</id>
   <author>
     <name>sddtc</name>
     <email>changhbaga@gmail.com</email>
   </author>
   <entry>
     <title>品鉴 GitHub Universe 2025 大会</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-04-14-github-universe-2025/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-04-14-github-universe-2025/" />
     <updated>2026-04-14T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-04-14-github-universe-2025/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-04-14-github-universe-2025/</id>
     <content type="html">&lt;p&gt;10 月底 GitHub Universe 2025 在旧金山开完了，我陆陆续续把感兴趣的 session 看完了，趁现在还有印象，记录一下。&lt;/p&gt;
 &lt;p&gt;说实话，今年 GitHub 发布的东西很多，信息量密度挺高的，但主线其实很清晰 — 所有事情都在往智能体（Agent）这个方向使劲。不是 AI 辅助写代码，而是 AI 开始自己规划、自己做事、你来审核。&lt;/p&gt;
 &lt;h2 id=&quot;mcp-server-%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA&quot; tabindex=&quot;-1&quot;&gt;MCP Server 现场演示&lt;/h2&gt;
@@ -78,9 +78,9 @@ Demo 做得很漂亮，30 分钟的限制本身就是一种表达方式 — 在�
   </entry>
   <entry>
     <title>Fastify 模块化项目实战 - 你真的懂 tsconfig.json 吗?</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-16-fastify-modular-ts-config-file-intro/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-03-16-fastify-modular-ts-config-file-intro/" />
     <updated>2026-03-16T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-16-fastify-modular-ts-config-file-intro/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-03-16-fastify-modular-ts-config-file-intro/</id>
     <content type="html">&lt;h2 id=&quot;tsconfig.json%EF%BC%9Atypescript-%E9%A1%B9%E7%9B%AE%E7%9A%84%E6%A0%B8%E5%BF%83%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6&quot; tabindex=&quot;-1&quot;&gt;tsconfig.json：TypeScript 项目的核心配置文件&lt;/h2&gt;
 &lt;p&gt;在使用 TypeScript 开发 JavaScript 项目时，几乎所有项目都会有一个非常重要的文件：&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&quot;hljs&quot;&gt;tsconfig.json
@@ -348,9 +348,9 @@ ESNext
   </entry>
   <entry>
     <title>Fastify 模块化项目实战(三) — 使用 prisma</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-04-fastify-modular-db-orm-intro/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-03-04-fastify-modular-db-orm-intro/" />
     <updated>2026-03-04T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-04-fastify-modular-db-orm-intro/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-03-04-fastify-modular-db-orm-intro/</id>
     <content type="html">&lt;p&gt;在搭建模块的时候, 与数据库进行交互是很常见的场景; 因为如果你的模块是与业务相关, 那么存储用户数据是重要的一环; 虽然openclaw的memory策略很聪明, 用md文件进行存储; 然而大部分的系统, 关系型数据库依然是非常趁手的工具;&lt;br&gt;
 对于使用TypeScript的项目来说，Prisma已经成为最受欢迎的ORM方案之一:&lt;/p&gt;
 &lt;ul&gt;
@@ -550,9 +550,9 @@ generator postClient &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&
   </entry>
   <entry>
     <title>三月番外篇 - 你真的知道多线程在后端服务(SpringX)是如何被处理的吗?</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/" />
     <updated>2026-03-02T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-03-02-fanwai-multi-threads-travel-in-backend/</id>
     <content type="html">&lt;p&gt;你也许听过一个问题, 用户在浏览器点击一个按钮, 都会发生什么?&lt;br&gt;
 其实就是在问 HTTP 请求的全链路 Nginx + Tomcat/Jetty + Spring + MySQL/PostgreSQL. 作为一名后端工程师，当我们写好一个 Spring Boot 应用并部署到生产环境时，它背后承担着非常复杂的并发与状态管理机制。&lt;br&gt;
 这篇文章我会结合多线程机制, 解释每一步是如何并发处理请求并保证线程之间不会互相干扰。&lt;/p&gt;
@@ -795,9 +795,9 @@ DB Query Execution&lt;/code&gt;&lt;/pre&gt;
   </entry>
   <entry>
     <title>Fastify + TypeScript 中的 typebox</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-28-uses-typebox-in-fastify/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-02-28-uses-typebox-in-fastify/" />
     <updated>2026-02-28T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-28-uses-typebox-in-fastify/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-02-28-uses-typebox-in-fastify/</id>
     <content type="html">&lt;h2 id=&quot;%40sinclair%2Ftypebox&quot; tabindex=&quot;-1&quot;&gt;@sinclair/typebox&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;@sinclair/typebox&lt;/code&gt;（也常简称为 &lt;code&gt;TypeBox&lt;/code&gt;）是一个用于构建 JSON Schema 的库，同时能将这些 Schema 映射成 TypeScript 类型。这意味着你可以利用同一套定义既做静态类型检查，又做运行时验证（与 AJV 等库配合统一类型与 schema)。&lt;br&gt;
 它在 Fastify 社区非常流行，Fastify 使用 JSON Schema 来验证请求/响应，而 TypeBox 能把该 Schema 与 TS 类型无缝融合。&lt;/p&gt;
@@ -981,9 +981,9 @@ app&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span class=
   </entry>
   <entry>
     <title>Fastify 模块化项目实战(二) — 初始化Fastify 项目</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-26-fastify-modular-monolith-demo/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-02-26-fastify-modular-monolith-demo/" />
     <updated>2026-02-26T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-26-fastify-modular-monolith-demo/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-02-26-fastify-modular-monolith-demo/</id>
     <content type="html">&lt;h2 id=&quot;%E5%BC%80%E5%A7%8B%E6%90%AD%E5%BB%BA-fastify-%E9%A1%B9%E7%9B%AE&quot; tabindex=&quot;-1&quot;&gt;开始搭建 Fastify 项目&lt;/h2&gt;
 &lt;p&gt;Fastify最吸引我的特性有两个, 一个是高性能, 另一个就是“一切接插件”的理念, 插件的特点就是可拔插, 可快速替换, 快速集成等. 所以这篇文章会简单介绍如何利用这一特性来快速启动一个modular monolith项目.&lt;br&gt;
 首先我们心里大概构思出项目结构, 如下所示:&lt;/p&gt;
@@ -1110,9 +1110,9 @@ app&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span class=
   </entry>
   <entry>
     <title>Fastify 模块化项目实战(一) — 技术选型</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-12-fastify-modules-tutorials-1/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-02-12-fastify-modules-tutorials-1/" />
     <updated>2026-02-12T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-02-12-fastify-modules-tutorials-1/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-02-12-fastify-modules-tutorials-1/</id>
     <content type="html">&lt;h2 id=&quot;%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E6%8B%A9-fastify-%E8%80%8C%E9%9D%9E-nestjs%2C-expressjs%2C-koa%3F&quot; tabindex=&quot;-1&quot;&gt;为什么选择 Fastify 而非 NestJS, ExpressJS, Koa?&lt;/h2&gt;
 &lt;p&gt;按照我的个人经验, 之前使用 ExpressJS 来搭建项目, 项目结构基本如下所示:&lt;/p&gt;
 &lt;pre class=&quot;language-txt&quot; tabindex=&quot;0&quot;&gt;&lt;code class=&quot;hljs language-txt&quot;&gt;src/
@@ -1533,9 +1533,9 @@ vi&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span class=&
   </entry>
   <entry>
     <title>Something About Javassist</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-01-07-something-about-javassist/" />
+    <link href="https://www.sddtc.florist/zh/blog/2026-01-07-something-about-javassist/" />
     <updated>2026-01-07T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2026-01-07-something-about-javassist/</id>
+    <id>https://www.sddtc.florist/zh/blog/2026-01-07-something-about-javassist/</id>
     <content type="html">&lt;h2 id=&quot;%E4%BB%80%E4%B9%88%E6%98%AF-javassist%EF%BC%9F&quot; tabindex=&quot;-1&quot;&gt;什么是 Javassist？&lt;/h2&gt;
 &lt;p&gt;Javassist（Java 编程助手）是一个用于编辑 Java 字节码的类库。它允许 Java 程序在运行时定义新类，并在 JVM 加载类文件时对其进行修改。&lt;/p&gt;
 &lt;h3 id=&quot;%E4%B8%A4%E7%A7%8D-api-%E7%BA%A7%E5%88%AB&quot; tabindex=&quot;-1&quot;&gt;两种 API 级别&lt;/h3&gt;
@@ -1637,9 +1637,9 @@ cc&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span class=&
   </entry>
   <entry>
     <title>SS+Trojan-Qt5+colima 配置docker proxy从而正常下载docker images</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2025-08-05-docker-proxy-setup/" />
+    <link href="https://www.sddtc.florist/zh/blog/2025-08-05-docker-proxy-setup/" />
     <updated>2025-08-05T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2025-08-05-docker-proxy-setup/</id>
+    <id>https://www.sddtc.florist/zh/blog/2025-08-05-docker-proxy-setup/</id>
     <content type="html">&lt;h3 id=&quot;%E7%A2%8E%E7%A2%8E%E5%BF%B5%3A&quot; tabindex=&quot;-1&quot;&gt;碎碎念:&lt;/h3&gt;
 &lt;p&gt;虽然 docker desktop app 个人免费, 有友好的 UI 界面且下载 images 也很快, 但是当重新配置 CPU 和 memory 的时候, 一旦运行一些 container 会经常造成卡顿, 导致我的电脑很容易无响应. 再加上个人觉得命令行模式简单易用, 于是克服了之前 colima+docker 无法下载 docker images 的问题. 本文详细介绍了解决方案.&lt;/p&gt;
 &lt;h2 id=&quot;%E7%A1%AE%E4%BF%9D%E4%BD%A0%E5%B7%B2%E7%BB%8F%E5%85%B7%E5%A4%87%E7%9A%84%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6%3A&quot; tabindex=&quot;-1&quot;&gt;确保你已经具备的前提条件:&lt;/h2&gt;
@@ -1725,9 +1725,9 @@ colima 启动 docker 虚拟机的时候, 利用 &lt;code&gt;colima template&lt;/
   </entry>
   <entry>
     <title>Agent AI: Surveying the Horizons of Multimodal Interaction 读后感</title>
-    <link href="https://www.sddtc.florist/sddtc.github.com/zh/blog/2025-08-01-reaction-to-agent-ai-surveying-the-horizons-of-multimodal-interaction/" />
+    <link href="https://www.sddtc.florist/zh/blog/2025-08-01-reaction-to-agent-ai-surveying-the-horizons-of-multimodal-interaction/" />
     <updated>2025-08-01T00:00:00Z</updated>
-    <id>https://www.sddtc.florist/sddtc.github.com/zh/blog/2025-08-01-reaction-to-agent-ai-surveying-the-horizons-of-multimodal-interaction/</id>
+    <id>https://www.sddtc.florist/zh/blog/2025-08-01-reaction-to-agent-ai-surveying-the-horizons-of-multimodal-interaction/</id>
     <content type="html">&lt;p&gt;前几天小某书刷到了李飞飞参与的这篇论文 这周花了两天时间看完了(&lt;a href=&quot;https://arxiv.org/abs/2401.03568&quot;&gt;Agent AI: Surveying the Horizons of Multimodal Interaction&lt;/a&gt;). 看的时候播客也听不了了, 眼睛和脑子一边看内容一边二次翻译, 也意识到自己的专注力好像提高了.&lt;br&gt;
 提到人工智能, 那么我心目中的NO.1非&lt;a href=&quot;https://movie.douban.com/subject/5980670/&quot;&gt;《疑犯追踪》&lt;/a&gt;莫属: 人类创造出程序代码, 交互接口是显示器、耳机. 程序的输入是国际象棋的一盘盘棋局, 人类干预与之下棋, 在下棋的过程中通过每一步博弈, 最终得出胜利或者失败, 并传达隐晦的人类情感表达和更抽象的哲思:&lt;/p&gt;
 &lt;blockquote&gt;
