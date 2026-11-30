@@ -8,7 +8,12 @@ const pagination = {
 const eleventyComputed = {
 	lang: data => data.locale.code,
 	permalink: data => `/${data.locale.code}/`,
-	title: data => data.i18n.messages[data.locale.code].siteTitle
+	title: data => data.lang === "zh"
+		? "大蜕｜后端工程与 AI 开发实践"
+		: data.i18n.messages[data.locale.code].siteTitle,
+	description: data => data.lang === "zh"
+		? "sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。"
+		: data.metadata.description
 };
 
 const numberOfLatestPostsToShow = 15;

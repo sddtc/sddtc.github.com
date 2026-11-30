@@ -1,7 +1,7 @@
-Sitemap: https://sddtc.github.io/atom.xml
+Sitemap: https://www.sddtc.florist/sitemap.xml
 
 User-agent: *
-Disallow: /assets/images/
+Disallow:
 
 User-agent: Baiduspider
 Disallow: /
