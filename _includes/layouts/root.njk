@@ -3,13 +3,17 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>{{ title or metadata.title }}</title>
-		<meta name="description" content="{{ description or metadata.description }}">
+		<title>{{ (title or metadata.title) | escape }}</title>
+		<meta name="description" content="{{ (description or metadata.description) | escape }}">
+		<link rel="canonical" href="{{ metadata.url }}/">
+		<link rel="alternate" hreflang="zh" href="{{ metadata.url }}/zh/">
+		<link rel="alternate" hreflang="en" href="{{ metadata.url }}/en/">
+		<link rel="alternate" hreflang="x-default" href="{{ metadata.url }}/">
+		<script type="application/ld+json" eleventy:ignore>{{ metadata | structuredData(metadata.url + '/', metadata.title, metadata.description, 'zh-CN') | jsonLd | safe }}</script>
 		<link rel="icon" href="/img/favicon.ico" />
 		<meta name="generator" content="{{ eleventy.generator }}">
 		<style>{% include "css/index.css" %}</style>
 		<style>{% include "css/customized-theme.css" %}</style>
-		<noscript><meta http-equiv="refresh" content="0; url=/zh/"></noscript>
 		<script eleventy:ignore>
 		; (function () {
 			function getStoredLanguage() {

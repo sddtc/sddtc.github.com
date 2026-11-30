@@ -5,12 +5,19 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>{{ metadata.url }}/</loc></url>
 	{% for locale in i18n.languages -%}
-	<url><loc>{{ (metadata.url + ("/" | localizedUrl(locale.code))) | escape }}</loc></url>
+	{% for path in ["/", "/about/", "/blog/", "/tags/", "/categories/"] -%}
+	<url><loc>{{ (metadata.url + (path | localizedUrl(locale.code))) | escape }}</loc></url>
 	{% endfor -%}
-	{% for post in collections.feedPosts -%}
-	{% if not post.data.draft -%}
+	{% endfor -%}
+	{% for post in collections.localizedPosts -%}
 	<url><loc>{{ (metadata.url + post.url) | escape }}</loc></url>
-	{% endif -%}
+	{% endfor -%}
+	{% for category in collections.localizedCategories -%}
+	<url><loc>{{ (metadata.url + category.url) | escape }}</loc></url>
+	{% endfor -%}
+	{% for tag in collections.localizedTags -%}
+	<url><loc>{{ (metadata.url + tag.url) | escape }}</loc></url>
 	{% endfor -%}
 </urlset>

@@ -13,7 +13,7 @@ const eleventyComputed = {
 		: data.i18n.messages[data.locale.code].siteTitle,
 	description: data => data.lang === "zh"
 		? "sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。"
-		: data.metadata.description
+		: data.metadata.descriptionEn
 };
 
 const numberOfLatestPostsToShow = 15;

@@ -17,6 +17,7 @@ export default class LocalizedPosts {
 				lang: (data) => data.localizedPost.locale.code,
 				permalink: (data) => data.localizedPost.url,
 				title: (data) => data.localizedPost.post.data.title,
+				description: (data) => data.localizedPost.post.data.description,
 				date: (data) => data.localizedPost.post.date,
 				tags: (data) => data.localizedPost.post.data.tags,
 				categories: (data) => data.localizedPost.post.data.categories,

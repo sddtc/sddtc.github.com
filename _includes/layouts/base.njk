@@ -1,18 +1,36 @@
 {% set currentLang = lang or i18n.defaultLanguage %}
 {% set currentHtmlLang = "zh-CN" if currentLang == "zh" else "en" %}
+{% set pageTitle = title or ("siteTitle" | t(currentLang)) %}
+{% set defaultDescription = metadata.description if currentLang == "zh" else metadata.descriptionEn %}
+{% set pageSummary = description | pageDescription(sourcePost, pageTitle, defaultDescription) %}
+{% set pageCanonical = metadata.url + page.url %}
 <!doctype html>
 <html lang="{{ currentHtmlLang }}">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>{{ title or ("siteTitle" | t(currentLang)) }}</title>
-		<meta name="description" content="{{ description or metadata.description }}">
+		<title>{{ pageTitle | escape }}{% if page.url != "/zh/" and page.url != "/en/" %} | {{ metadata.title | escape }}{% endif %}</title>
+		<meta name="description" content="{{ pageSummary | escape }}">
 		<link rel="icon" href="/img/favicon.ico" />
 		<meta name="generator" content="{{ eleventy.generator }}">
-		<link rel="canonical" href="{{ metadata.url }}{{ page.url }}">
+		{% if page.url == "/404.html" %}
+		<meta name="robots" content="noindex, follow">
+		{% else %}
+		<link rel="canonical" href="{{ pageCanonical | escape }}">
 		<link rel="alternate" hreflang="zh" href="{{ metadata.url }}{{ page.url | localizedUrl("zh") }}">
 		<link rel="alternate" hreflang="en" href="{{ metadata.url }}{{ page.url | localizedUrl("en") }}">
-		<link rel="alternate" hreflang="x-default" href="{{ metadata.url }}/">
+		<link rel="alternate" hreflang="x-default" href="{{ metadata.url }}{% if page.url == '/zh/' or page.url == '/en/' %}/{% else %}{{ page.url | localizedUrl('zh') }}{% endif %}">
+		<meta property="og:type" content="{{ 'article' if sourcePost else 'website' }}">
+		<meta property="og:title" content="{{ pageTitle | escape }}">
+		<meta property="og:description" content="{{ pageSummary | escape }}">
+		<meta property="og:url" content="{{ pageCanonical | escape }}">
+		<meta property="og:site_name" content="{{ metadata.title | escape }}">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="{{ pageTitle | escape }}">
+		<meta name="twitter:description" content="{{ pageSummary | escape }}">
+		<link rel="alternate" type="application/atom+xml" title="{{ metadata.title | escape }}" href="/feed.xml">
+		<script type="application/ld+json" eleventy:ignore>{{ metadata | structuredData(pageCanonical, pageTitle, pageSummary, currentHtmlLang, sourcePost) | jsonLd | safe }}</script>
+		{% endif %}
 
 		{#- Add the contents of a file to the bundle #}
 		<style>{% include "css/index.css" %}</style>

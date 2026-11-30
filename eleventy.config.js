@@ -10,6 +10,7 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
 import pluginFilters from "./_config/filters.js";
 import pluginI18n from "./_config/i18n.js";
+import pluginSeo from "./_config/seo.js";
 
 const mdOptions = {
 	html: true,
@@ -94,6 +95,7 @@ export default async function (eleventyConfig) {
 	// Filters
 	eleventyConfig.addPlugin(pluginFilters);
 	eleventyConfig.addPlugin(pluginI18n);
+	eleventyConfig.addPlugin(pluginSeo);
 
 	eleventyConfig.setLibrary(
 		'md',

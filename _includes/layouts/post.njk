@@ -2,12 +2,13 @@
 layout: layouts/base.njk
 ---
 <div class="post-layout">
-	<article class="post-content">
+	<article class="post-content" lang="zh-CN">
 		{# Only include the syntax highlighter CSS on blog posts, included with the CSS per-page bundle #}
 		<style>{% include "node_modules/prismjs/themes/prism-tomorrow.css" %}</style>
 		<h1>{{ title }}</h1>
 
 		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">{{ metadata.author.name }}</a></li>
 			<li><time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time></li>
 			<li class="post-metadata-label">{{ "post.tags" | t(lang) }}:</li>
 			{%- for tag in tags | filterTagList %}
