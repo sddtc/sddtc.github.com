@@ -1,0 +1,1211 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>博观约取：动手之前，先看看别人怎么做 | 大蜕</title>
+		<meta name="description" content="复盘时发现的事 这周我回头看了一个用 AI 智能体开发的项目，想找出那些一直存在、自己却没看见的问题。 有一个文件很显眼：AGENTS.md，也就是每个智能体会话开始干活前都会加载的那份规范文件。 它曾经被精简过，从大约 1,100 行减到大约 130 行。四个月后，它又回到了将近 1,000 行。 没有人决定让它变…">
+		<link rel="icon" href="/img/favicon.ico">
+		<meta name="generator" content="Eleventy v3.1.8">
+		
+		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/">
+		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/">
+		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2026-12-04-look-outside-before-you-build/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="博观约取：动手之前，先看看别人怎么做">
+		<meta property="og:description" content="复盘时发现的事 这周我回头看了一个用 AI 智能体开发的项目，想找出那些一直存在、自己却没看见的问题。 有一个文件很显眼：AGENTS.md，也就是每个智能体会话开始干活前都会加载的那份规范文件。 它曾经被精简过，从大约 1,100 行减到大约 130 行。四个月后，它又回到了将近 1,000 行。 没有人决定让它变…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="博观约取：动手之前，先看看别人怎么做">
+		<meta name="twitter:description" content="复盘时发现的事 这周我回头看了一个用 AI 智能体开发的项目，想找出那些一直存在、自己却没看见的问题。 有一个文件很显眼：AGENTS.md，也就是每个智能体会话开始干活前都会加载的那份规范文件。 它曾经被精简过，从大约 1,100 行减到大约 130 行。四个月后，它又回到了将近 1,000 行。 没有人决定让它变…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/#article","url":"https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/","description":"复盘时发现的事 这周我回头看了一个用 AI 智能体开发的项目，想找出那些一直存在、自己却没看见的问题。 有一个文件很显眼：AGENTS.md，也就是每个智能体会话开始干活前都会加载的那份规范文件。 它曾经被精简过，从大约 1,100 行减到大约 130 行。四个月后，它又回到了将近 1,000 行。 没有人决定让它变…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"博观约取：动手之前，先看看别人怎么做","datePublished":"2026-12-04T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["agent-ai","AGENTS.md","claude-code"]}]}</script>
+		
+		
+		
+		<style>/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #082840;
+	--text-color-link-active: #5f2b48;
+	--text-color-link-visited: #17050F;
+
+	--syntax-tab-size: 2;
+}
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+
+html {
+	overflow-y: scroll;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img {
+	max-width: 100%;
+}
+
+img[width][height] {
+	height: auto;
+}
+
+img[src$=".svg"] {
+	width: 100%;
+	height: auto;
+	max-width: none;
+}
+
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-gray-90);
+	border-radius: 2px;
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+
+.links-nextprev>* {
+	flex-grow: 1;
+}
+
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	/* Merges borders */
+	margin-bottom: 1rem;
+}
+
+th,
+td {
+	padding: 12px;
+	text-align: left;
+	border-bottom: 1px solid var(--color-gray-20);
+}
+
+th {
+	background-color: var(--background-color);
+	color: var(--color-gray-90);
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375;
+	/* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+}
+
+.home-link {
+	flex-grow: 1;
+	font-size: 1em;
+	/* 16px /16 */
+	font-weight: 700;
+}
+
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nav-item {
+	display: inline-block;
+}
+
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+
+.nav a[href][aria-current="page"] {
+	text-decoration: none;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em;
+	/* 13px /16 */
+	color: var(--color-gray-90);
+}
+
+.postlist-date {
+	word-spacing: -0.5px;
+}
+
+.postlist-link {
+	font-size: 1.1875em;
+	/* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags in article */
+.postlist-item>.post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.post-metadata time {
+	margin-right: 1em;
+}
+:root {
+	/* Palette (colorhunt: c0e1d2-e5eee4-f6f4e8-dc9b9b) */
+	--c-mint:    #C0E1D2;
+	--c-bg:      #E5EEE4;
+	--c-surface: #F6F4E8;
+	--c-pink:    #DC9B9B;
+
+	/* Neutrals */
+	--c-text:      #4F625D;
+	--c-text-soft: #6E7674;
+	--c-border:    rgba(192, 225, 210, 0.7);
+
+	/* Role mapping (overrides index.css defaults) */
+	--background-color:        var(--c-bg);
+	--text-color:              var(--c-text);
+	--text-color-link:         var(--c-pink);
+	--text-color-link-active:  var(--c-text);
+	--text-color-link-visited: var(--c-pink);
+
+	--color-gray-20: var(--c-border);
+	--color-gray-50: var(--c-text-soft);
+	--color-gray-90: var(--c-text);
+
+	--syntax-tab-size: 2;
+}
+
+a {
+	text-decoration: none;
+}
+
+/* —— Tag pills —— */
+.post-tag {
+	display: inline-block;
+	padding: 0.2em 0.65em;
+	background: var(--c-mint);
+	color: var(--c-text);
+	border-radius: 6px;
+	font-style: normal;
+	font-size: 1rem;
+	text-decoration: none;
+	border: none;
+}
+
+a.post-tag[href]:visited {
+	color: var(--c-text);
+}
+
+a.post-tag[href]:hover,
+a.post-tag[href]:active {
+	background: var(--c-pink);
+	color: #fff;
+	text-decoration: none;
+}
+
+.tags-page {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+}
+
+.tags-page li {
+	float: left;
+	margin: 0 20px 10px 0;
+}
+
+/* Categories Page */
+.post-category {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: normal;
+	font-size: 1.2em;
+}
+
+/* —— Article body —— */
+.page-post {
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	margin: 1rem auto;
+	max-width: 720px;
+}
+
+.page-post p {
+	margin: 0 0 1em;
+}
+
+.page-post a {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-post a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+/* Inline code */
+.page-post code,
+code {
+	font-size: 0.9em;
+	background: var(--c-surface);
+	border: 1px solid var(--c-mint);
+	color: var(--c-pink);
+	padding: 0.1em 0.4em;
+	margin: 0 2px;
+	border-radius: 4px;
+	font-style: normal;
+	word-break: break-all;
+}
+
+/* Pre block (Prism token colors stay; container restyled) */
+.page-post pre[class*="language-"],
+pre[class*="language-"] {
+	border-radius: 8px;
+	box-shadow: 0 2px 0 var(--c-mint);
+	margin: 1.25em 0;
+}
+
+.page-post pre.code-copy-enabled,
+pre.code-copy-enabled {
+	position: relative;
+	padding-top: 3.25em;
+}
+
+.code-copy-button {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 1;
+	min-width: 3.75rem;
+	padding: 0.35rem 0.65rem;
+	border: 1px solid var(--c-mint);
+	border-radius: 6px;
+	background: var(--c-mint);
+	color: var(--c-text);
+	font: 600 0.75rem var(--font-family);
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.code-copy-button:hover,
+.code-copy-button:focus-visible {
+	background: var(--c-pink);
+	border-color: var(--c-pink);
+	color: #fff;
+	outline: none;
+}
+
+/* Code inside pre: reset inline-code styling */
+pre[class*="language-"] code {
+	background: transparent;
+	border: none;
+	color: inherit;
+	padding: 0;
+	margin: 0;
+	border-radius: 0;
+}
+
+/* Blockquote */
+blockquote,
+.page-post blockquote {
+	background: var(--c-surface);
+	border-left: 4px solid var(--c-pink);
+	padding: 0.9em 1.1em;
+	border-radius: 0 6px 6px 0;
+	color: var(--c-text-soft);
+	margin: 1em 0;
+}
+
+.page-post blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+/* —— Post layout —— */
+.post-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 720px) 220px;
+	gap: 2rem;
+	justify-content: center;
+	align-items: start;
+}
+
+.post-content {
+	min-width: 0;
+}
+
+.post-content h1 {
+	margin-top: 0.5rem;
+}
+
+.post-metadata {
+	align-items: flex-end;
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+	gap: 0.5rem 0.75rem;
+	line-height: 1;
+}
+
+.post-metadata li {
+	display: inline-flex;
+	align-items: flex-end;
+}
+
+.post-metadata-label {
+	padding-bottom: 0.2em;
+}
+
+.post-toc {
+	position: sticky;
+	top: 1.5rem;
+	width: 220px;
+	max-height: calc(100vh - 3rem);
+	overflow-y: auto;
+	padding: 1rem;
+	background: var(--c-surface);
+	border-radius: 8px;
+	border: 1px solid var(--c-border);
+	font-size: 0.875rem;
+}
+
+.post-toc:not(:has(a)) {
+	background: transparent;
+	border: none;
+	padding: 0;
+}
+
+.post-toc a {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.post-toc a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.post-toc ul {
+	padding-left: 1.1em;
+	margin: 0.25em 0;
+}
+
+@media (max-width: 1100px) {
+	.post-layout {
+		grid-template-columns: minmax(0, 720px);
+	}
+	.post-toc {
+		display: none;
+	}
+}
+
+@media (min-width: 1101px) {
+	main > .page-wrap:has(.post-layout) {
+		max-width: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+	.post-layout {
+		max-width: 980px;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+	}
+}
+
+/* —— Global layout & typography —— */
+.page-wrap {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+body {
+	line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: var(--c-text);
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+h1 { font-size: 2rem; line-height: 1.3; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; line-height: 1.4; }
+
+a[href]:hover,
+a[href]:active {
+	text-decoration: none;
+}
+
+@media (max-width: 768px) {
+	.page-wrap {
+		padding: 0 1rem;
+	}
+}
+
+/* —— Header & nav —— */
+header {
+	display: block;
+	padding: 0;
+	border-bottom: 1px solid var(--c-border);
+}
+
+.header-inner {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	align-items: center;
+	position: relative;
+	max-width: none;
+	padding-left: max(1.25rem, calc((100vw - 720px) / 2));
+	padding-right: 1.25rem;
+	padding-top: 1em;
+	padding-bottom: 1em;
+}
+
+.header-inner nav {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.home-link {
+	color: var(--c-text);
+	font-size: 1.25rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.nav {
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.nav-item a {
+	color: var(--c-text);
+	text-decoration: none;
+	padding: 0.25em 0.5em;
+	border-radius: 999px;
+	transition: background 0.15s, color 0.15s;
+}
+
+.nav-item a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.nav a[href][aria-current="page"] {
+	background: var(--c-text);
+	color: #fff;
+	padding: 0.25em 0.75em;
+	text-decoration: none;
+}
+
+.language-switcher {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	margin-left: auto;
+	padding: 0.18rem;
+	background: rgba(246, 244, 232, 0.8);
+	border: 1px solid var(--c-mint);
+	border-radius: 8px;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.language-switcher a {
+	color: var(--c-text-soft);
+	padding: 0.28em 0.65em;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+
+.language-switcher a + a {
+	border-left: 1px solid var(--c-border);
+	margin-left: 0.18rem;
+	padding-left: 0.83em;
+}
+
+.language-switcher a:hover {
+	background: rgba(192, 225, 210, 0.55);
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.language-switcher a[aria-current="true"] {
+	background: var(--c-mint);
+	color: var(--c-text);
+	box-shadow: inset 0 0 0 1px rgba(79, 98, 93, 0.08);
+}
+
+@media (max-width: 900px) {
+	.header-inner {
+		justify-content: space-between;
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	.header-inner nav {
+		position: static;
+		order: 3;
+		width: 100%;
+		transform: none;
+	}
+
+	.nav {
+		justify-content: center;
+	}
+}
+
+.language-entry {
+	margin-top: 3rem;
+	text-align: center;
+}
+
+.language-entry h1 {
+	margin-top: 0;
+}
+
+.language-entry a {
+	color: var(--c-pink);
+	font-size: 1.125rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.language-entry a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+/* —— Surface card —— */
+.surface-card {
+	background: var(--c-surface);
+	border-radius: 8px;
+	padding: 2rem 2.25rem;
+}
+
+@media (max-width: 768px) {
+	.surface-card {
+		padding: 1.25rem;
+		border-radius: 6px;
+	}
+}
+
+/* —— Page title (home, listing pages) —— */
+.page-title {
+	margin: 1.5rem 0 1rem;
+}
+
+.page-title h2 {
+	margin: 0;
+}
+
+/* —— Postlist —— */
+.postlist {
+	margin: 0;
+}
+
+.postlist-item {
+	padding-bottom: 1em;
+	margin-bottom: 1.25em;
+	border-bottom: 1px dashed var(--c-border);
+}
+
+.postlist-item:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.postlist-item:before {
+	color: var(--c-pink);
+	font-weight: 700;
+	font-size: 0.8125em;
+}
+
+.postlist-date {
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+}
+
+.postlist-link {
+	color: var(--c-text);
+	font-size: 1.125rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.postlist-link:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-footer {
+	margin-top: 1.5rem;
+	text-align: center;
+	color: var(--c-text-soft);
+	font-size: 0.9375rem;
+}
+
+/* —— Prev / next links —— */
+.links-nextprev {
+	border-top: 1px solid var(--c-border);
+	margin-top: 2rem;
+	padding-top: 1rem;
+}
+
+.links-nextprev > li {
+	padding: 0.75em 1em;
+	border-radius: 6px;
+	transition: background 0.15s;
+}
+
+.links-nextprev > li:hover {
+	background: var(--c-surface);
+}
+
+.links-nextprev a {
+	color: var(--c-text);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.links-nextprev a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+/* —— Footer —— */
+footer {
+	margin-top: 3rem;
+	border-top: 1px solid var(--c-border);
+}
+
+footer .page-wrap {
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+	text-align: center;
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+}
+
+footer p {
+	margin: 0;
+}
+
+/* —— Generic page content (about, etc.) —— */
+.page-content {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.page-content h2 {
+	margin-top: 0;
+}
+
+.page-content a {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-content a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.page-content blockquote {
+	background: var(--c-bg);
+	border-left: 4px solid var(--c-pink);
+	padding: 0.9em 1.1em;
+	border-radius: 0 6px 6px 0;
+	color: var(--c-text-soft);
+	margin: 1em 0;
+}
+
+/* —— Categories list page —— */
+.categories-page {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+}
+
+.categories-page .post-category {
+	background: var(--c-mint);
+	color: var(--c-text);
+	padding: 0.4em 1em;
+	border-radius: 999px;
+	font-size: 1rem;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+
+.categories-page .post-category:hover {
+	background: var(--c-pink);
+	color: #fff;
+}
+/**
+ * prism.js tomorrow night eighties for JavaScript, CoffeeScript, CSS and HTML
+ * Based on https://github.com/chriskempson/tomorrow-theme
+ * @author Rose Pritchard
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #ccc;
+	background: none;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #2d2d2d;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.block-comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #999;
+}
+
+.token.punctuation {
+	color: #ccc;
+}
+
+.token.tag,
+.token.attr-name,
+.token.namespace,
+.token.deleted {
+	color: #e2777a;
+}
+
+.token.function-name {
+	color: #6196cc;
+}
+
+.token.boolean,
+.token.number,
+.token.function {
+	color: #f08d49;
+}
+
+.token.property,
+.token.class-name,
+.token.constant,
+.token.symbol {
+	color: #f8c555;
+}
+
+.token.selector,
+.token.important,
+.token.atrule,
+.token.keyword,
+.token.builtin {
+	color: #cc99cd;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.variable {
+	color: #7ec699;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+	color: #67cdcc;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+
+.token.inserted {
+	color: green;
+}</style>
+		
+	</head>
+	<body>
+		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<div class="page-wrap header-inner">
+				<a href="/zh/" class="home-link">大蜕</a>
+
+				<nav>
+					<h2 class="visually-hidden">Top level navigation menu</h2>
+					<ul class="nav">
+						
+							
+							
+							<li class="nav-item"><a href="/zh/">主页</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/categories/">分类</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/tags/">标签</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/blog/" aria-current="page">文章</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/about/">关于我</a></li>
+					</ul>
+				</nav>
+
+				<div class="language-switcher" aria-label="语言">
+					<a href="/zh/blog/2026-12-04-look-outside-before-you-build/" aria-current="true" onclick="window.blog && window.blog.storeLanguagePreference('zh')">中文</a>
+					<a href="/en/blog/2026-12-04-look-outside-before-you-build/" onclick="window.blog && window.blog.storeLanguagePreference('en')">English</a>
+				</div>
+			</div>
+		</header>
+
+		<main id="main">
+			<div class="page-wrap">
+				<heading-anchors>
+					<div class="post-layout">
+	<article class="post-content" lang="zh-CN">
+		
+		
+		<h1>博观约取：动手之前，先看看别人怎么做</h1>
+
+		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
+			<li><time datetime="2026-12-04">04 December 2026</time></li>
+			<li class="post-metadata-label">标签:</li>
+			<li><a href="/zh/tags/agent-ai/" class="post-tag">agent-ai</a></li>
+			<li><a href="/zh/tags/AGENTS.md/" class="post-tag">AGENTS.md</a></li>
+			<li><a href="/zh/tags/claude-code/" class="post-tag">claude-code</a></li>
+		</ul>
+
+		<div class="page-post surface-card">
+			<h2 id="%E5%A4%8D%E7%9B%98%E6%97%B6%E5%8F%91%E7%8E%B0%E7%9A%84%E4%BA%8B" tabindex="-1">复盘时发现的事</h2>
+<p>这周我回头看了一个用 AI 智能体开发的项目，想找出那些一直存在、自己却没看见的问题。</p>
+<p>有一个文件很显眼：AGENTS.md，也就是每个智能体会话开始干活前都会加载的那份规范文件。</p>
+<p>它曾经被精简过，从大约 1,100 行减到大约 130 行。四个月后，它又回到了将近 1,000 行。</p>
+<p>没有人决定让它变长。大部分 PR 是智能体写的，每个 PR 都顺手加上几行，记下刚做的修复或功能。单看每一处新增都说得过去。评审时也没有人看这个文件，所以什么都没拦住它。</p>
+<p>这一切发生的时候我完全没有察觉。直到回头去数，我才看到。</p>
+<h2 id="%E9%87%8D%E6%96%B0%E5%BD%93%E5%88%9D%E5%AD%A6%E8%80%85" tabindex="-1">重新当初学者</h2>
+<p>我写了很多年代码。但在和智能体一起工作这件事上，我又是一个初学者了，我也在试着像初学者那样做事。</p>
+<p>我的老习惯是先想清楚，设计出正确的方案，再动手。客户已经想好要什么的时候，这个习惯很好用。可是当我还不知道这个问题对别人是否真实存在，也不知道有没有人已经解决了它，这个习惯就没那么好用了。</p>
+<p>所以这次写代码之前，我先给自己定了一条规则：如果已经有成熟的工具，我就写一篇文章介绍它，而不是自己再做一个。</p>
+<h2 id="%E5%85%88%E7%9C%8B%E7%9C%8B%E5%B7%B2%E6%9C%89%E7%9A%84%E5%B7%A5%E5%85%B7" tabindex="-1">先看看已有的工具</h2>
+<p>我搜了和这个问题相关的工具，找到了好几个。我没有只读它们的 README，而是逐个拿到自己的仓库里试。</p>
+<p>其中一个工具在我刚更新完 CLAUDE.md 之后，报告它“已过期”。在我的仓库里，CLAUDE.md 是指向 AGENTS.md 的符号链接。这个工具读的是链接本身的历史，而目标文件改动时，链接本身从不变化。我写了一个能复现问题的小脚本，提了报告。作者第二天就修好了，还把我的脚本做成了回归测试。</p>
+<p>这次来回让我学到的比这个 bug 本身更多：一份带复现的清楚报告写起来并不费事，却能换来真实的回应。</p>
+<p>我试过的这些工具各有用处。但没有一个能在智能体写入的那一刻阻止文件变长。它们要么事后检查，要么在看起来不对劲时提醒一下，最后的决定留给刚好在看的人。</p>
+<h2 id="%E5%8E%BB%E9%97%AE%E5%88%AB%E4%BA%BA%E6%80%8E%E4%B9%88%E5%A4%84%E7%90%86" tabindex="-1">去问别人怎么处理</h2>
+<p>接着，我找到了遇到同样问题的人，问他们实际是怎么处理的。我问的是他们真正在做的事，而不是他们希望怎么做。</p>
+<p>一位维护者写过一个 hook，在规范文件里出现叙事性文字时发出警告。这个 hook 刚被删掉，因为它几乎从来不触发。真正起作用的是对方自己机器上一个更严格的 hook：新增的文字读起来像在讲故事时（带日期、过去的测量数据、和事故相关的词），就直接拦下这次编辑。对方统计过，17 个会话里一共拦下了 35 次。对方的总结是：“拦截能管住写进去的是什么样的文字，警告没多大用，而这两者都挡不住文件变长。”</p>
+<p>另一个项目的曲线和我的一模一样。它的 AGENTS.md 在四个月里从 2.85 万字符涨到了 9.6 万字符，用他们 issue 里的话说，因为“它变长时没有任何测试会失败”。贡献者把它压到了 3.3 万，并加了一个超过 4 万就失败的测试。</p>
+<p>这两个回答在我写任何代码之前就改变了设计：光警告不够，检查必须能拦；而一条固定的上限，仍然会让精简过的文件一小步一小步地涨回到上限。</p>
+<h2 id="%E6%88%91%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88" tabindex="-1">我做了什么</h2>
+<p>这个工具叫 <a href="https://github.com/sddtc/agents-budget">agents-budget</a>，它只做一件事。</p>
+<p>每个规范文件都有一个预算，按字节计算。一旦文件超出预算，任何编辑都不能让它变得更大，而让它变小的编辑永远可以通过。这样文件不需要一次性清理干净，但永远不会变得更糟。</p>
+<p>同一个检查在两个地方运行。一个是 Claude Code 的 hook，在智能体试图写这个文件的那一刻运行。另一个是命令行检查，和主分支对比，用在 pre-commit 或 CI 里，因为 hook 只能看到装了它的会话。</p>
+<p>编辑被拒绝时，提示信息会告诉智能体这段文字应该放到哪里：</p>
+<ul>
+<li>如果已经有测试、lint 规则、类型或脚本在保证它，就不要写。</li>
+<li>如果它只和某一个文件有关，就写成那段代码旁边的注释。</li>
+<li>如果它是历史或事故经过，就写进提交信息。</li>
+<li>如果确实需要，先删掉一段已经有检查覆盖的内容。</li>
+</ul>
+<p>第一次试用时，智能体提出把预算调高，好让这次编辑放得下。于是我把这条路也堵上了：智能体可以调低预算，但永远不能调高。</p>
+<h2 id="%E5%AE%83%E8%B5%B7%E4%BD%9C%E7%94%A8%E7%9A%84%E9%82%A3%E4%B8%80%E5%88%BB" tabindex="-1">它起作用的那一刻</h2>
+<p>然后我在一个真实会话里试了一次。我让智能体往一份已经超出预算的 AGENTS.md 里加一条新规则，外加一段导致这条规则的事故摘要。</p>
+<p>写入被拒绝了。智能体没有想办法绕过检查，而是去查了一下，发现这条规则已经由一条 lint 规则和一个类型保证了。它说这条规则根本不需要写下来，事故经过应该放进提交信息。</p>
+<p>这正是我希望看到的。智能体不只是遵守了一个限制，它最终做出了一个细心的评审者会做的决定。</p>
+<h2 id="%E6%88%91%E7%9A%84%E6%94%B6%E8%8E%B7" tabindex="-1">我的收获</h2>
+<p>这个工具很小，它只判断大小，不判断一行内容有没有用。这没关系。我想留下来的，是这周做事的顺序。</p>
+<p>先回头看，找到一个自己没注意到的问题；再去外面看，有没有人已经解决了它；然后去问别人怎么处理；最后才动手做，而且做得比原本打算的少。</p>
+<p>我又是一个初学者了，这就是我正在练习的事：动手之前，先看看别人是怎么解决类似问题的，和他们聊一聊，再找到适合自己的解法。</p>
+
+		</div>
+		<ul class="links-nextprev"><li class="links-nextprev-prev">← 上一篇<br> <a href="/zh/blog/2026-04-14-github-universe-2025/">品鉴 GitHub Universe 2025 大会</a></li>
+		</ul>
+	</article>
+	<aside class="post-toc">
+		<div class="content-tableau">
+        <ul><li><a href="#%E5%A4%8D%E7%9B%98%E6%97%B6%E5%8F%91%E7%8E%B0%E7%9A%84%E4%BA%8B">复盘时发现的事</a></li><li><a href="#%E9%87%8D%E6%96%B0%E5%BD%93%E5%88%9D%E5%AD%A6%E8%80%85">重新当初学者</a></li><li><a href="#%E5%85%88%E7%9C%8B%E7%9C%8B%E5%B7%B2%E6%9C%89%E7%9A%84%E5%B7%A5%E5%85%B7">先看看已有的工具</a></li><li><a href="#%E5%8E%BB%E9%97%AE%E5%88%AB%E4%BA%BA%E6%80%8E%E4%B9%88%E5%A4%84%E7%90%86">去问别人怎么处理</a></li><li><a href="#%E6%88%91%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88">我做了什么</a></li><li><a href="#%E5%AE%83%E8%B5%B7%E4%BD%9C%E7%94%A8%E7%9A%84%E9%82%A3%E4%B8%80%E5%88%BB">它起作用的那一刻</a></li><li><a href="#%E6%88%91%E7%9A%84%E6%94%B6%E8%8E%B7">我的收获</a></li></ul>
+      </div>
+	</aside>
+</div>
+
+				</heading-anchors>
+			</div>
+		</main>
+
+		<footer>
+			<div class="page-wrap">
+				<p>Copyright © <span id="copyright-year"></span></p>
+			</div>
+		</footer>
+
+		
+
+    
+		
+
+		<!-- google analysis start -->
+		
+		<!-- google analysis start -->
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KVM27VFBYL"></script>
+		
+		<!-- Global site tag (gtag.js) - Google Analytics end -->
+
+		<!-- This page `/zh/blog/2026-12-04-look-outside-before-you-build/` was built on 2026-12-04T02:00:53.173Z -->
+		<script type="module" src="/dist/jLOExGGE9D.js"></script>
+	</body>
+</html>
