@@ -23,7 +23,7 @@ export function jsonLd(value) {
 	return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
 
-export function structuredData(metadata, url, title, description, language, post) {
+export function structuredData(metadata, url, title, description, language, post, postLanguage = "zh-CN") {
 	const personId = `${metadata.url}/#person`;
 	const websiteId = `${metadata.url}/#website`;
 	const person = {
@@ -41,7 +41,7 @@ export function structuredData(metadata, url, title, description, language, post
 	const page = {
 		"@type": post ? "BlogPosting" : "WebPage",
 		"@id": `${url}#${post ? "article" : "webpage"}`,
-		url, description, inLanguage: post ? "zh-CN" : language,
+		url, description, inLanguage: post ? postLanguage : language,
 		isPartOf: { "@id": websiteId },
 		...(post ? {
 			headline: title,

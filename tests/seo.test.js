@@ -38,3 +38,10 @@ test("article entities describe the Chinese body even with English navigation", 
 	assert.ok(!("dateModified" in article));
 	assert.ok(data["@graph"].some(entity => entity["@id"] === article.author["@id"]));
 });
+
+test("a translated post declares its own language", async () => {
+	const { structuredData } = await import("../_config/seo.js");
+	const metadata = { url: "https://example.com", title: "t", description: "d", author: { name: "a", url: "https://example.com/a" } };
+	const data = structuredData(metadata, "https://example.com/en/blog/p/", "Title", "Summary", "en", { date: "2026-12-04", data: { tags: [] } }, "en");
+	assert.equal(data["@graph"].find((node) => node["@type"] === "BlogPosting").inLanguage, "en");
+});

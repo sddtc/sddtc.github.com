@@ -67,3 +67,21 @@ export function translateTaxonomy(translations, type, value, language) {
 	const lang = normalizeLanguage(language);
 	return translations?.[type]?.[value]?.[lang] || value;
 }
+
+function pathParts(inputPath) {
+	return String(inputPath || "").replace(/\.[^./]+$/, "").split("/");
+}
+
+// A post's translation lives at content/translations/<lang>/<post file name>.
+export function findTranslation(post, language, translations) {
+	const lang = normalizeLanguage(language);
+	const postStem = pathParts(post?.inputPath).at(-1);
+	return (translations || []).find((translation) => {
+		const parts = pathParts(translation.inputPath);
+		return parts.at(-1) === postStem && parts.at(-2) === lang && parts.at(-3) === "translations";
+	});
+}
+
+export function localizedTitle(post, language, translations) {
+	return findTranslation(post, language, translations)?.data?.title || post?.data?.title;
+}

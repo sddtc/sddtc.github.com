@@ -2,7 +2,7 @@
 {% set currentHtmlLang = "zh-CN" if currentLang == "zh" else "en" %}
 {% set pageTitle = title or ("siteTitle" | t(currentLang)) %}
 {% set defaultDescription = metadata.description if currentLang == "zh" else metadata.descriptionEn %}
-{% set pageSummary = description | pageDescription(sourcePost, pageTitle, defaultDescription) %}
+{% set pageSummary = description | pageDescription(contentPost or sourcePost, pageTitle, defaultDescription) %}
 {% set pageCanonical = metadata.url + page.url %}
 <!doctype html>
 <html lang="{{ currentHtmlLang }}">
@@ -29,7 +29,7 @@
 		<meta name="twitter:title" content="{{ pageTitle | escape }}">
 		<meta name="twitter:description" content="{{ pageSummary | escape }}">
 		<link rel="alternate" type="application/atom+xml" title="{{ metadata.title | escape }}" href="/feed.xml">
-		<script type="application/ld+json" eleventy:ignore>{{ metadata | structuredData(pageCanonical, pageTitle, pageSummary, currentHtmlLang, sourcePost) | jsonLd | safe }}</script>
+		<script type="application/ld+json" eleventy:ignore>{{ metadata | structuredData(pageCanonical, pageTitle, pageSummary, currentHtmlLang, sourcePost, contentLang or "zh-CN") | jsonLd | safe }}</script>
 		{% endif %}
 
 		{#- Add the contents of a file to the bundle #}

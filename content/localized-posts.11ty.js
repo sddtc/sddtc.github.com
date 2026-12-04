@@ -16,8 +16,12 @@ export default class LocalizedPosts {
 			eleventyComputed: {
 				lang: (data) => data.localizedPost.locale.code,
 				permalink: (data) => data.localizedPost.url,
-				title: (data) => data.localizedPost.post.data.title,
-				description: (data) => data.localizedPost.post.data.description,
+				title: (data) => (data.localizedPost.translation ?? data.localizedPost.post).data.title,
+				description: (data) =>
+					(data.localizedPost.translation ?? data.localizedPost.post).data.description,
+				contentPost: (data) => data.localizedPost.translation ?? data.localizedPost.post,
+				contentLang: (data) =>
+					data.localizedPost.translation ? data.localizedPost.locale.htmlLang : "zh-CN",
 				date: (data) => data.localizedPost.post.date,
 				tags: (data) => data.localizedPost.post.data.tags,
 				categories: (data) => data.localizedPost.post.data.categories,
@@ -31,6 +35,6 @@ export default class LocalizedPosts {
 	}
 
 	render(data) {
-		return data.localizedPost.post.templateContent;
+		return (data.localizedPost.translation ?? data.localizedPost.post).templateContent;
 	}
 }

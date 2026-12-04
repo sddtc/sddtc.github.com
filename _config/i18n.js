@@ -1,7 +1,9 @@
 import i18n from "../_data/i18n.js";
 import taxonomyTranslations from "../_data/taxonomyTranslations.js";
 import {
+	findTranslation,
 	localizedPostUrl,
+	localizedTitle,
 	normalizeLanguage,
 	postBasePath,
 	translateMessage,
@@ -23,13 +25,20 @@ export default function addI18n(eleventyConfig) {
 		translateTaxonomy(taxonomyTranslations, type, value, language)
 	);
 	eleventyConfig.addFilter("normalizeLanguage", normalizeLanguage);
+	eleventyConfig.addFilter("localizedTitle", localizedTitle);
+
+	eleventyConfig.addCollection("translations", (collectionApi) =>
+		collectionApi.getFilteredByGlob("./content/translations/**/*.md")
+	);
 
 	eleventyConfig.addCollection("localizedPosts", (collectionApi) => {
 		const posts = collectionApi.getFilteredByTag("posts");
+		const translations = collectionApi.getFilteredByGlob("./content/translations/**/*.md");
 		return i18n.languages.flatMap((locale) =>
 			posts.map((post) => ({
 				locale,
 				post,
+				translation: findTranslation(post, locale.code, translations),
 				url: withLanguagePrefix(postBasePath(post), locale.code),
 			}))
 		);

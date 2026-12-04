@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 <div class="post-layout">
-	<article class="post-content" lang="zh-CN">
+	<article class="post-content" lang="{{ contentLang or 'zh-CN' }}">
 		{# Only include the syntax highlighter CSS on blog posts, included with the CSS per-page bundle #}
 		<style>{% include "node_modules/prismjs/themes/prism-tomorrow.css" %}</style>
 		<h1>{{ title }}</h1>
@@ -23,8 +23,8 @@ layout: layouts/base.njk
 
 		{%- if nextPost or previousPost %}
 		<ul class="links-nextprev">
-			{%- if previousPost %}<li class="links-nextprev-prev">← {{ "post.previous" | t(lang) }}<br> <a href="{{ previousPost | localizedPostUrl(lang) }}">{{ previousPost.data.title }}</a></li>{% endif %}
-			{%- if nextPost %}<li class="links-nextprev-next">{{ "post.next" | t(lang) }} →<br><a href="{{ nextPost | localizedPostUrl(lang) }}">{{ nextPost.data.title }}</a></li>{% endif %}
+			{%- if previousPost %}<li class="links-nextprev-prev">← {{ "post.previous" | t(lang) }}<br> <a href="{{ previousPost | localizedPostUrl(lang) }}">{{ previousPost | localizedTitle(lang, collections.translations) }}</a></li>{% endif %}
+			{%- if nextPost %}<li class="links-nextprev-next">{{ "post.next" | t(lang) }} →<br><a href="{{ nextPost | localizedPostUrl(lang) }}">{{ nextPost | localizedTitle(lang, collections.translations) }}</a></li>{% endif %}
 		</ul>
 		{%- endif %}
 	</article>

@@ -54,3 +54,17 @@ test("translates messages and taxonomy with fallback", () => {
 	assert.equal(translateTaxonomy(taxonomy, "tags", "security", "zh"), "安全");
 	assert.equal(translateTaxonomy(taxonomy, "tags", "unknown", "en"), "unknown");
 });
+
+test("finds a post's translation by language and file name", async () => {
+	const { findTranslation, localizedTitle } = await import("../_config/i18n-helpers.js");
+	const post = { inputPath: "./content/blog/2026-12-04-a-post.md", data: { title: "中文标题" } };
+	const en = { inputPath: "./content/translations/en/2026-12-04-a-post.md", data: { title: "English title" } };
+	const other = { inputPath: "./content/translations/en/2026-12-05-other.md", data: { title: "Other" } };
+	const translations = [other, en];
+
+	assert.equal(findTranslation(post, "en", translations), en);
+	assert.equal(findTranslation(post, "zh", translations), undefined);
+	assert.equal(localizedTitle(post, "en", translations), "English title");
+	assert.equal(localizedTitle(post, "zh", translations), "中文标题");
+	assert.equal(localizedTitle(post, "en", []), "中文标题");
+});

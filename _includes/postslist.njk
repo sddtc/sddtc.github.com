@@ -3,7 +3,7 @@
 	{%- for post in postslist | reverse %}
 		{% set postUrl = post | localizedPostUrl(lang) %}
 		<li class="postlist-item{% if postUrl == page.url %} postlist-item-active{% endif %}">
-			<a href="{{ postUrl }}" class="postlist-link">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ postUrl }}</code>{% endif %}</a>
+			<a href="{{ postUrl }}" class="postlist-link">{% set postTitle = post | localizedTitle(lang, collections.translations) %}{% if postTitle %}{{ postTitle }}{% else %}<code>{{ postUrl }}</code>{% endif %}</a>
 			<time class="postlist-date" datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate("LLLL yyyy") }}</time>
 		</li>
 	{%- endfor %}
