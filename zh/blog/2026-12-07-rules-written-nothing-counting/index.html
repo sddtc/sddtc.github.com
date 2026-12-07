@@ -1,0 +1,1200 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>规则写下了，却没有东西在数 | 大蜕</title>
+		<meta name="description" content="发生了什么 我在智能体的规范里写了两条规则：每个 PR 最多评审三轮；除非我要求，不做变异测试。 几天后我看了一个会话的花费。85 个子代理，93 美元，其中 60 个是评审，63 美元。有一个 PR 评审了六轮。同一个会话里，智能体在自己的计划里写下「不做变异测试」，然后做了两次。 规则就在那里，每个会话都会加载。…">
+		<link rel="icon" href="/img/favicon.ico">
+		<meta name="generator" content="Eleventy v3.1.8">
+		
+		<link rel="canonical" href="https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/">
+		<link rel="alternate" hreflang="zh" href="https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/">
+		<link rel="alternate" hreflang="en" href="https://www.sddtc.florist/en/blog/2026-12-07-rules-written-nothing-counting/">
+		<link rel="alternate" hreflang="x-default" href="https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="规则写下了，却没有东西在数">
+		<meta property="og:description" content="发生了什么 我在智能体的规范里写了两条规则：每个 PR 最多评审三轮；除非我要求，不做变异测试。 几天后我看了一个会话的花费。85 个子代理，93 美元，其中 60 个是评审，63 美元。有一个 PR 评审了六轮。同一个会话里，智能体在自己的计划里写下「不做变异测试」，然后做了两次。 规则就在那里，每个会话都会加载。…">
+		<meta property="og:url" content="https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/">
+		<meta property="og:site_name" content="大蜕">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="规则写下了，却没有东西在数">
+		<meta name="twitter:description" content="发生了什么 我在智能体的规范里写了两条规则：每个 PR 最多评审三轮；除非我要求，不做变异测试。 几天后我看了一个会话的花费。85 个子代理，93 美元，其中 60 个是评审，63 美元。有一个 PR 评审了六轮。同一个会话里，智能体在自己的计划里写下「不做变异测试」，然后做了两次。 规则就在那里，每个会话都会加载。…">
+		<link rel="alternate" type="application/atom+xml" title="大蜕" href="/feed.xml">
+		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sddtc.florist/#website","url":"https://www.sddtc.florist/","name":"大蜕","description":"sddtc 的技术博客，记录 Fastify、TypeScript、后端架构与 AI 辅助软件开发的实践。","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://www.sddtc.florist/#person"}},{"@type":"Person","@id":"https://www.sddtc.florist/#person","name":"sddtc","url":"https://www.sddtc.florist/zh/about/","sameAs":["https://github.com/sddtc"]},{"@type":"BlogPosting","@id":"https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/#article","url":"https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/","description":"发生了什么 我在智能体的规范里写了两条规则：每个 PR 最多评审三轮；除非我要求，不做变异测试。 几天后我看了一个会话的花费。85 个子代理，93 美元，其中 60 个是评审，63 美元。有一个 PR 评审了六轮。同一个会话里，智能体在自己的计划里写下「不做变异测试」，然后做了两次。 规则就在那里，每个会话都会加载。…","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.sddtc.florist/#website"},"headline":"规则写下了，却没有东西在数","datePublished":"2026-12-07T00:00:00.000Z","mainEntityOfPage":"https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/","author":{"@id":"https://www.sddtc.florist/#person"},"keywords":["agent-ai","claude-code","codex","hooks"]}]}</script>
+		
+		
+		
+		<style>/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #082840;
+	--text-color-link-active: #5f2b48;
+	--text-color-link-visited: #17050F;
+
+	--syntax-tab-size: 2;
+}
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+
+html {
+	overflow-y: scroll;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img {
+	max-width: 100%;
+}
+
+img[width][height] {
+	height: auto;
+}
+
+img[src$=".svg"] {
+	width: 100%;
+	height: auto;
+	max-width: none;
+}
+
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-gray-90);
+	border-radius: 2px;
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+
+.links-nextprev>* {
+	flex-grow: 1;
+}
+
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	/* Merges borders */
+	margin-bottom: 1rem;
+}
+
+th,
+td {
+	padding: 12px;
+	text-align: left;
+	border-bottom: 1px solid var(--color-gray-20);
+}
+
+th {
+	background-color: var(--background-color);
+	color: var(--color-gray-90);
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375;
+	/* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+}
+
+.home-link {
+	flex-grow: 1;
+	font-size: 1em;
+	/* 16px /16 */
+	font-weight: 700;
+}
+
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nav-item {
+	display: inline-block;
+}
+
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+
+.nav a[href][aria-current="page"] {
+	text-decoration: none;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em;
+	/* 13px /16 */
+	color: var(--color-gray-90);
+}
+
+.postlist-date {
+	word-spacing: -0.5px;
+}
+
+.postlist-link {
+	font-size: 1.1875em;
+	/* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags in article */
+.postlist-item>.post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.post-metadata time {
+	margin-right: 1em;
+}
+:root {
+	/* Palette (colorhunt: c0e1d2-e5eee4-f6f4e8-dc9b9b) */
+	--c-mint:    #C0E1D2;
+	--c-bg:      #E5EEE4;
+	--c-surface: #F6F4E8;
+	--c-pink:    #DC9B9B;
+
+	/* Neutrals */
+	--c-text:      #4F625D;
+	--c-text-soft: #6E7674;
+	--c-border:    rgba(192, 225, 210, 0.7);
+
+	/* Role mapping (overrides index.css defaults) */
+	--background-color:        var(--c-bg);
+	--text-color:              var(--c-text);
+	--text-color-link:         var(--c-pink);
+	--text-color-link-active:  var(--c-text);
+	--text-color-link-visited: var(--c-pink);
+
+	--color-gray-20: var(--c-border);
+	--color-gray-50: var(--c-text-soft);
+	--color-gray-90: var(--c-text);
+
+	--syntax-tab-size: 2;
+}
+
+a {
+	text-decoration: none;
+}
+
+/* —— Tag pills —— */
+.post-tag {
+	display: inline-block;
+	padding: 0.2em 0.65em;
+	background: var(--c-mint);
+	color: var(--c-text);
+	border-radius: 6px;
+	font-style: normal;
+	font-size: 1rem;
+	text-decoration: none;
+	border: none;
+}
+
+a.post-tag[href]:visited {
+	color: var(--c-text);
+}
+
+a.post-tag[href]:hover,
+a.post-tag[href]:active {
+	background: var(--c-pink);
+	color: #fff;
+	text-decoration: none;
+}
+
+.tags-page {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+}
+
+.tags-page li {
+	float: left;
+	margin: 0 20px 10px 0;
+}
+
+/* Categories Page */
+.post-category {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: normal;
+	font-size: 1.2em;
+}
+
+/* —— Article body —— */
+.page-post {
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	margin: 1rem auto;
+	max-width: 720px;
+}
+
+.page-post p {
+	margin: 0 0 1em;
+}
+
+.page-post a {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-post a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+/* Inline code */
+.page-post code,
+code {
+	font-size: 0.9em;
+	background: var(--c-surface);
+	border: 1px solid var(--c-mint);
+	color: var(--c-pink);
+	padding: 0.1em 0.4em;
+	margin: 0 2px;
+	border-radius: 4px;
+	font-style: normal;
+	word-break: break-all;
+}
+
+/* Pre block (Prism token colors stay; container restyled) */
+.page-post pre[class*="language-"],
+pre[class*="language-"] {
+	border-radius: 8px;
+	box-shadow: 0 2px 0 var(--c-mint);
+	margin: 1.25em 0;
+}
+
+.page-post pre.code-copy-enabled,
+pre.code-copy-enabled {
+	position: relative;
+	padding-top: 3.25em;
+}
+
+.code-copy-button {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 1;
+	min-width: 3.75rem;
+	padding: 0.35rem 0.65rem;
+	border: 1px solid var(--c-mint);
+	border-radius: 6px;
+	background: var(--c-mint);
+	color: var(--c-text);
+	font: 600 0.75rem var(--font-family);
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.code-copy-button:hover,
+.code-copy-button:focus-visible {
+	background: var(--c-pink);
+	border-color: var(--c-pink);
+	color: #fff;
+	outline: none;
+}
+
+/* Code inside pre: reset inline-code styling */
+pre[class*="language-"] code {
+	background: transparent;
+	border: none;
+	color: inherit;
+	padding: 0;
+	margin: 0;
+	border-radius: 0;
+}
+
+/* Blockquote */
+blockquote,
+.page-post blockquote {
+	background: var(--c-surface);
+	border-left: 4px solid var(--c-pink);
+	padding: 0.9em 1.1em;
+	border-radius: 0 6px 6px 0;
+	color: var(--c-text-soft);
+	margin: 1em 0;
+}
+
+.page-post blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+/* —— Post layout —— */
+.post-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 720px) 220px;
+	gap: 2rem;
+	justify-content: center;
+	align-items: start;
+}
+
+.post-content {
+	min-width: 0;
+}
+
+.post-content h1 {
+	margin-top: 0.5rem;
+}
+
+.post-metadata {
+	align-items: flex-end;
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+	gap: 0.5rem 0.75rem;
+	line-height: 1;
+}
+
+.post-metadata li {
+	display: inline-flex;
+	align-items: flex-end;
+}
+
+.post-metadata-label {
+	padding-bottom: 0.2em;
+}
+
+.post-toc {
+	position: sticky;
+	top: 1.5rem;
+	width: 220px;
+	max-height: calc(100vh - 3rem);
+	overflow-y: auto;
+	padding: 1rem;
+	background: var(--c-surface);
+	border-radius: 8px;
+	border: 1px solid var(--c-border);
+	font-size: 0.875rem;
+}
+
+.post-toc:not(:has(a)) {
+	background: transparent;
+	border: none;
+	padding: 0;
+}
+
+.post-toc a {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.post-toc a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.post-toc ul {
+	padding-left: 1.1em;
+	margin: 0.25em 0;
+}
+
+@media (max-width: 1100px) {
+	.post-layout {
+		grid-template-columns: minmax(0, 720px);
+	}
+	.post-toc {
+		display: none;
+	}
+}
+
+@media (min-width: 1101px) {
+	main > .page-wrap:has(.post-layout) {
+		max-width: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+	.post-layout {
+		max-width: 980px;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+	}
+}
+
+/* —— Global layout & typography —— */
+.page-wrap {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+body {
+	line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: var(--c-text);
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+h1 { font-size: 2rem; line-height: 1.3; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; line-height: 1.4; }
+
+a[href]:hover,
+a[href]:active {
+	text-decoration: none;
+}
+
+@media (max-width: 768px) {
+	.page-wrap {
+		padding: 0 1rem;
+	}
+}
+
+/* —— Header & nav —— */
+header {
+	display: block;
+	padding: 0;
+	border-bottom: 1px solid var(--c-border);
+}
+
+.header-inner {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	align-items: center;
+	position: relative;
+	max-width: none;
+	padding-left: max(1.25rem, calc((100vw - 720px) / 2));
+	padding-right: 1.25rem;
+	padding-top: 1em;
+	padding-bottom: 1em;
+}
+
+.header-inner nav {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.home-link {
+	color: var(--c-text);
+	font-size: 1.25rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.nav {
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.nav-item a {
+	color: var(--c-text);
+	text-decoration: none;
+	padding: 0.25em 0.5em;
+	border-radius: 999px;
+	transition: background 0.15s, color 0.15s;
+}
+
+.nav-item a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.nav a[href][aria-current="page"] {
+	background: var(--c-text);
+	color: #fff;
+	padding: 0.25em 0.75em;
+	text-decoration: none;
+}
+
+.language-switcher {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	margin-left: auto;
+	padding: 0.18rem;
+	background: rgba(246, 244, 232, 0.8);
+	border: 1px solid var(--c-mint);
+	border-radius: 8px;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.language-switcher a {
+	color: var(--c-text-soft);
+	padding: 0.28em 0.65em;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+
+.language-switcher a + a {
+	border-left: 1px solid var(--c-border);
+	margin-left: 0.18rem;
+	padding-left: 0.83em;
+}
+
+.language-switcher a:hover {
+	background: rgba(192, 225, 210, 0.55);
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.language-switcher a[aria-current="true"] {
+	background: var(--c-mint);
+	color: var(--c-text);
+	box-shadow: inset 0 0 0 1px rgba(79, 98, 93, 0.08);
+}
+
+@media (max-width: 900px) {
+	.header-inner {
+		justify-content: space-between;
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	.header-inner nav {
+		position: static;
+		order: 3;
+		width: 100%;
+		transform: none;
+	}
+
+	.nav {
+		justify-content: center;
+	}
+}
+
+.language-entry {
+	margin-top: 3rem;
+	text-align: center;
+}
+
+.language-entry h1 {
+	margin-top: 0;
+}
+
+.language-entry a {
+	color: var(--c-pink);
+	font-size: 1.125rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.language-entry a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+/* —— Surface card —— */
+.surface-card {
+	background: var(--c-surface);
+	border-radius: 8px;
+	padding: 2rem 2.25rem;
+}
+
+@media (max-width: 768px) {
+	.surface-card {
+		padding: 1.25rem;
+		border-radius: 6px;
+	}
+}
+
+/* —— Page title (home, listing pages) —— */
+.page-title {
+	margin: 1.5rem 0 1rem;
+}
+
+.page-title h2 {
+	margin: 0;
+}
+
+/* —— Postlist —— */
+.postlist {
+	margin: 0;
+}
+
+.postlist-item {
+	padding-bottom: 1em;
+	margin-bottom: 1.25em;
+	border-bottom: 1px dashed var(--c-border);
+}
+
+.postlist-item:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.postlist-item:before {
+	color: var(--c-pink);
+	font-weight: 700;
+	font-size: 0.8125em;
+}
+
+.postlist-date {
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+}
+
+.postlist-link {
+	color: var(--c-text);
+	font-size: 1.125rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.postlist-link:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-footer {
+	margin-top: 1.5rem;
+	text-align: center;
+	color: var(--c-text-soft);
+	font-size: 0.9375rem;
+}
+
+/* —— Prev / next links —— */
+.links-nextprev {
+	border-top: 1px solid var(--c-border);
+	margin-top: 2rem;
+	padding-top: 1rem;
+}
+
+.links-nextprev > li {
+	padding: 0.75em 1em;
+	border-radius: 6px;
+	transition: background 0.15s;
+}
+
+.links-nextprev > li:hover {
+	background: var(--c-surface);
+}
+
+.links-nextprev a {
+	color: var(--c-text);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.links-nextprev a:hover {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+/* —— Footer —— */
+footer {
+	margin-top: 3rem;
+	border-top: 1px solid var(--c-border);
+}
+
+footer .page-wrap {
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+	text-align: center;
+	color: var(--c-text-soft);
+	font-size: 0.875rem;
+}
+
+footer p {
+	margin: 0;
+}
+
+/* —— Generic page content (about, etc.) —— */
+.page-content {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.page-content h2 {
+	margin-top: 0;
+}
+
+.page-content a {
+	color: var(--c-pink);
+	text-decoration: none;
+}
+
+.page-content a:hover {
+	color: var(--c-text);
+	text-decoration: none;
+}
+
+.page-content blockquote {
+	background: var(--c-bg);
+	border-left: 4px solid var(--c-pink);
+	padding: 0.9em 1.1em;
+	border-radius: 0 6px 6px 0;
+	color: var(--c-text-soft);
+	margin: 1em 0;
+}
+
+/* —— Categories list page —— */
+.categories-page {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+}
+
+.categories-page .post-category {
+	background: var(--c-mint);
+	color: var(--c-text);
+	padding: 0.4em 1em;
+	border-radius: 999px;
+	font-size: 1rem;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+
+.categories-page .post-category:hover {
+	background: var(--c-pink);
+	color: #fff;
+}
+/**
+ * prism.js tomorrow night eighties for JavaScript, CoffeeScript, CSS and HTML
+ * Based on https://github.com/chriskempson/tomorrow-theme
+ * @author Rose Pritchard
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #ccc;
+	background: none;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #2d2d2d;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.block-comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #999;
+}
+
+.token.punctuation {
+	color: #ccc;
+}
+
+.token.tag,
+.token.attr-name,
+.token.namespace,
+.token.deleted {
+	color: #e2777a;
+}
+
+.token.function-name {
+	color: #6196cc;
+}
+
+.token.boolean,
+.token.number,
+.token.function {
+	color: #f08d49;
+}
+
+.token.property,
+.token.class-name,
+.token.constant,
+.token.symbol {
+	color: #f8c555;
+}
+
+.token.selector,
+.token.important,
+.token.atrule,
+.token.keyword,
+.token.builtin {
+	color: #cc99cd;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.variable {
+	color: #7ec699;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+	color: #67cdcc;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+
+.token.inserted {
+	color: green;
+}</style>
+		
+	</head>
+	<body>
+		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<div class="page-wrap header-inner">
+				<a href="/zh/" class="home-link">大蜕</a>
+
+				<nav>
+					<h2 class="visually-hidden">Top level navigation menu</h2>
+					<ul class="nav">
+						
+							
+							
+							<li class="nav-item"><a href="/zh/">主页</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/categories/">分类</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/tags/">标签</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/blog/" aria-current="page">文章</a></li>
+							
+							
+							<li class="nav-item"><a href="/zh/about/">关于我</a></li>
+					</ul>
+				</nav>
+
+				<div class="language-switcher" aria-label="语言">
+					<a href="/zh/blog/2026-12-07-rules-written-nothing-counting/" aria-current="true" onclick="window.blog && window.blog.storeLanguagePreference('zh')">中文</a>
+					<a href="/en/blog/2026-12-07-rules-written-nothing-counting/" onclick="window.blog && window.blog.storeLanguagePreference('en')">English</a>
+				</div>
+			</div>
+		</header>
+
+		<main id="main">
+			<div class="page-wrap">
+				<heading-anchors>
+					<div class="post-layout">
+	<article class="post-content" lang="zh-CN">
+		
+		
+		<h1>规则写下了，却没有东西在数</h1>
+
+		<ul class="post-metadata">
+			<li><a href="/zh/about/" rel="author">sddtc</a></li>
+			<li><time datetime="2026-12-07">07 December 2026</time></li>
+			<li class="post-metadata-label">标签:</li>
+			<li><a href="/zh/tags/agent-ai/" class="post-tag">agent-ai</a></li>
+			<li><a href="/zh/tags/claude-code/" class="post-tag">claude-code</a></li>
+			<li><a href="/zh/tags/codex/" class="post-tag">codex</a></li>
+			<li><a href="/zh/tags/hooks/" class="post-tag">hooks</a></li>
+		</ul>
+
+		<div class="page-post surface-card">
+			<h2 id="%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88" tabindex="-1">发生了什么</h2>
+<p>我在智能体的规范里写了两条规则：每个 PR 最多评审三轮；除非我要求，不做变异测试。</p>
+<p>几天后我看了一个会话的花费。85 个子代理，93 美元，其中 60 个是评审，63 美元。有一个 PR 评审了六轮。同一个会话里，智能体在自己的计划里写下「不做变异测试」，然后做了两次。</p>
+<p>规则就在那里，每个会话都会加载。只是没有东西在数。</p>
+<h2 id="%E7%AC%AC%E4%B8%80%E7%89%88%E7%9A%84%E5%BD%A2%E7%8A%B6%E4%B8%8D%E5%AF%B9" tabindex="-1">第一版的形状不对</h2>
+<p>和智能体一起工作，我又是一个初学者了，所以我试着做初学者该做的事：先做一个小东西，再拿真实情况检验它，然后才相信它。</p>
+<p>第一版是一个在每次工具调用前运行的钩子，三条规则都用正则表达式写：任务说明要求做变异测试的子代理，拦下；点名了别的评审 skill 的评审，拦下；同一个 PR 的第四轮评审，拦下。</p>
+<p>然后它就不响了。四天，大约 2,700 次判断，第一天之后一次都没拦过。我分不清是智能体开始守规矩了，还是钩子瞎了。</p>
+<h2 id="%E5%9B%9E%E6%94%BE%E4%B8%80%E4%B8%AA%E6%9C%88%E7%9A%84%E4%BC%9A%E8%AF%9D" tabindex="-1">回放一个月的会话</h2>
+<p>于是我把过去一个月记录下来的所有会话，按同样的规则回放了一遍。答案是两者都有。</p>
+<p>智能体确实变好了。有两个 PR 正好在第三轮评审后停下。</p>
+<p>钩子也确实有两个地方看不见。最近的评审子代理没有一个在任务说明里点名用哪个 skill，而那条规则只在点名了别的 skill 时才会触发，所以它什么都没看到。没有 PR 号的评审，则根本数不出轮次。</p>
+<p>它还有两个地方判断错了。它拦下了我自己的一个分析脚本，因为 heredoc 里的一个正则表达式在竖线后面出现了变异测试工具的名字。另外，「把页面改坏，看测试变红」在评审里是变异测试，在给新功能写测试时却是普通的先红后绿。正则分不出这两者。</p>
+<h2 id="%E5%85%88%E7%9C%8B%E7%9C%8B%E5%B7%B2%E7%BB%8F%E6%9C%89%E4%BB%80%E4%B9%88" tabindex="-1">先看看已经有什么</h2>
+<p>动手修之前，我先去看了别的工具已经做到了什么。我的钩子做的事，大部分已经有人做了。Claude Code 的权限规则负责固定的禁止项；它的 <code>prompt</code> 类型钩子可以在工具调用前让模型判断一条自然语言规则；好几个项目在拦截危险命令；还有一些工具在会话结束后做分析。</p>
+<p>我没找到的，是最朴素的那部分：计数。按 PR 数评审轮次，跨会话、跨 worktree；按会话数子代理，因为 Claude Code 已经取消了内置的每会话上限；在 Claude Code 和 Codex 里行为一致；以及在打开一个上限之前，先拿历史会话回放，看它本来会拦下什么。</p>
+<h2 id="%E6%88%91%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88" tabindex="-1">我留下了什么</h2>
+<p>我把猜意图的规则从默认配置里删掉了，只留下计数：</p>
+<ul>
+<li>同一个 PR 的第四轮评审会被拦下，不管会话在哪里运行；</li>
+<li>一个会话的子代理数到达上限后，不能再派新的；</li>
+<li>用一个小配置文件设定数字；</li>
+<li><code>agent-rules replay</code> 告诉你这些上限本来会拦下什么。</li>
+</ul>
+<p>在我个人仓库一个月的会话上，默认配置会拦下三个子代理超过 50 个的会话（其中一个派了 355 个），以及 11 轮多出来的评审。</p>
+<p>它是开源的：<a href="https://github.com/sddtc/agent-rules">github.com/sddtc/agent-rules</a>。</p>
+<h2 id="%E6%88%91%E6%83%B3%E9%97%AE%E9%97%AE%E5%A4%A7%E5%AE%B6" tabindex="-1">我想问问大家</h2>
+<p>当你的智能体违反了你写下的规则，你是怎么发现的？是在会话进行中、在评审时，还是在账单到来的时候？</p>
+
+		</div>
+		<ul class="links-nextprev"><li class="links-nextprev-prev">← 上一篇<br> <a href="/zh/blog/2026-12-04-look-outside-before-you-build/">博观约取：动手之前，先看看别人怎么做</a></li>
+		</ul>
+	</article>
+	<aside class="post-toc">
+		<div class="content-tableau">
+        <ul><li><a href="#%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88">发生了什么</a></li><li><a href="#%E7%AC%AC%E4%B8%80%E7%89%88%E7%9A%84%E5%BD%A2%E7%8A%B6%E4%B8%8D%E5%AF%B9">第一版的形状不对</a></li><li><a href="#%E5%9B%9E%E6%94%BE%E4%B8%80%E4%B8%AA%E6%9C%88%E7%9A%84%E4%BC%9A%E8%AF%9D">回放一个月的会话</a></li><li><a href="#%E5%85%88%E7%9C%8B%E7%9C%8B%E5%B7%B2%E7%BB%8F%E6%9C%89%E4%BB%80%E4%B9%88">先看看已经有什么</a></li><li><a href="#%E6%88%91%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88">我留下了什么</a></li><li><a href="#%E6%88%91%E6%83%B3%E9%97%AE%E9%97%AE%E5%A4%A7%E5%AE%B6">我想问问大家</a></li></ul>
+      </div>
+	</aside>
+</div>
+
+				</heading-anchors>
+			</div>
+		</main>
+
+		<footer>
+			<div class="page-wrap">
+				<p>Copyright © <span id="copyright-year"></span></p>
+			</div>
+		</footer>
+
+		
+
+    
+		
+
+		<!-- google analysis start -->
+		
+		<!-- google analysis start -->
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KVM27VFBYL"></script>
+		
+		<!-- Global site tag (gtag.js) - Google Analytics end -->
+
+		<!-- This page `/zh/blog/2026-12-07-rules-written-nothing-counting/` was built on 2026-12-07T02:03:53.357Z -->
+		<script type="module" src="/dist/jLOExGGE9D.js"></script>
+	</body>
+</html>

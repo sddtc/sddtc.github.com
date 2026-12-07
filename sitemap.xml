@@ -167,6 +167,7 @@
 	<url><loc>https://www.sddtc.florist/zh/blog/2026-03-16-fastify-modular-ts-config-file-intro/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/blog/2026-04-14-github-universe-2025/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/blog/2026-12-04-look-outside-before-you-build/</loc></url>
+	<url><loc>https://www.sddtc.florist/zh/blog/2026-12-07-rules-written-nothing-counting/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/blog/2014-09-02-sep/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/blog/2014-11-17-hi/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/blog/2014-11-19-timeline/</loc></url>
@@ -323,6 +324,7 @@
 	<url><loc>https://www.sddtc.florist/en/blog/2026-03-16-fastify-modular-ts-config-file-intro/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/blog/2026-04-14-github-universe-2025/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/blog/2026-12-04-look-outside-before-you-build/</loc></url>
+	<url><loc>https://www.sddtc.florist/en/blog/2026-12-07-rules-written-nothing-counting/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/categories/个人生活/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/categories/云与架构/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/categories/工程实践/</loc></url>
@@ -345,6 +347,7 @@
 	<url><loc>https://www.sddtc.florist/zh/tags/automation/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/claude-code/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/cloud/</loc></url>
+	<url><loc>https://www.sddtc.florist/zh/tags/codex/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/colima/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/copilot/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/devops/</loc></url>
@@ -356,6 +359,7 @@
 	<url><loc>https://www.sddtc.florist/zh/tags/gradle/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/hadoop/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/hive/</loc></url>
+	<url><loc>https://www.sddtc.florist/zh/tags/hooks/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/impala/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/java/</loc></url>
 	<url><loc>https://www.sddtc.florist/zh/tags/jekyll/</loc></url>
@@ -404,6 +408,7 @@
 	<url><loc>https://www.sddtc.florist/en/tags/automation/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/claude-code/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/cloud/</loc></url>
+	<url><loc>https://www.sddtc.florist/en/tags/codex/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/colima/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/copilot/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/devops/</loc></url>
@@ -415,6 +420,7 @@
 	<url><loc>https://www.sddtc.florist/en/tags/gradle/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/hadoop/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/hive/</loc></url>
+	<url><loc>https://www.sddtc.florist/en/tags/hooks/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/impala/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/java/</loc></url>
 	<url><loc>https://www.sddtc.florist/en/tags/jekyll/</loc></url>
